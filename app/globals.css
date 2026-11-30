@@ -181,8 +181,6 @@ section { padding-left: clamp(1rem, 5vw, 5rem) !important; padding-right: clamp(
 .competition-details > div { padding: 1rem; border: 1px solid var(--bd); border-radius: 12px; background: rgba(18,31,46,.55); }
 .competition-details span { display: block; color: var(--acc2); font-size: 10px; letter-spacing: .12em; }
 .competition-details strong { display: block; margin-top: .55rem; color: var(--txw); font: 600 14px/1.4 var(--font-sans); }
-.competition-certificate { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: 10px 16px; border: 1px solid var(--acc); color: var(--acc); font: 600 13px var(--font-sans); text-decoration: none; }
-.competition-certificate:hover, .competition-certificate:focus-visible { background: color-mix(in srgb, var(--acc) 12%, transparent); }
 .competition-writeups { margin-top: 2.5rem; }
 .competition-writeup { min-width: 0; overflow: hidden; border: 1px solid var(--bd); border-radius: 14px; background: rgba(18,31,46,.55); color: var(--tx); transition: border-color .2s; }
 .competition-writeup[open] { border-color: var(--acc); }
