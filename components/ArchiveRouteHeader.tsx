@@ -1,5 +1,6 @@
 
 const chapters: Record<string, { number: string; eyebrow: string; title: string; description: string }> = {
+  '/activities/competitions/n0v4ctf': { number: '02', eyebrow: 'CTF / AWARDS', title: 'N0v4CTF 2026', description: 'CaffeineAddiction 팀 · 1위 수상' },
   '/about': { number: '01', eyebrow: 'ABOUT / PROFILE', title: 'The Seeker', description: '단서를 따라온 사람의 이야기를 펼쳐봅니다.' },
   '/projects': { number: '02', eyebrow: 'SELECTED WORK', title: 'Fieldwork', description: '공부와 대회에서 발견한 흔적을 모았습니다.' },
   '/projects/records': { number: '02', eyebrow: 'SELECTED WORK', title: 'Fieldwork', description: '프로젝트 전체 기록과 편집을 살펴봅니다.' },

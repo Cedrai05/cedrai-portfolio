@@ -4,6 +4,10 @@ import { getNotionPost } from '@/lib/notion'
 import CompetitionMaterials from '@/components/CompetitionMaterials'
 
 const COMPETITIONS: Record<string, { title: string; year: string; status: string; intro: string; writeups?: { category: string; title: string; href?: string; notionId?: string }[] }> = {
+  n0v4ctf: {
+    title: 'N0v4CTF', year: '2026', status: '1ST PLACE',
+    intro: 'CaffeineAddiction 팀의 일원으로 N0v4CTF 2026에서 1위를 수상했습니다.',
+  },
   'msg-ctf': {
     title: 'MSG CTF', year: '2025', status: 'STAFF / PROBLEM SETTER',
     intro: '문제를 직접 출제하는 운영진으로 참여했습니다.',
@@ -50,6 +54,16 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
         <h1>{competition.title}<span>.</span></h1>
         {competition.status && <div className="competition-page__status">{competition.status}</div>}
         <p className="study-page__intro">{competition.intro}</p>
+        {slug === 'n0v4ctf' && (
+          <>
+            <div className="competition-details">
+              <div><span>TEAM</span><strong>CaffeineAddiction</strong></div>
+              <div><span>RESULT</span><strong>1위</strong></div>
+              <div><span>CERTIFICATE ISSUED</span><strong>2026.11.29</strong></div>
+            </div>
+            <a className="competition-certificate" href="/awards/n0v4ctf-2026-cedrai.pdf" target="_blank" rel="noopener noreferrer">수상 증서 PDF 보기 ↗</a>
+          </>
+        )}
         {slug === 'msg-ctf' && (
           <div className="competition-details">
             <div><span>TEAM</span><strong>2명 공동 제작</strong></div>
