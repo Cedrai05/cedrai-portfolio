@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const award = getAward(slug)
-  return award ? { title: `${award.title} · ${award.result} | Cédrai`, description: award.description } : {}
+  return award ? { title: `${award.displayTitle ?? award.title} · ${award.result} | Cédrai`, description: award.description } : {}
 }
 
 export default async function AwardPage({ params }: Props) {

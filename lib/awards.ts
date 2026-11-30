@@ -1,6 +1,7 @@
 export type Award = {
   slug: string
   title: string
+  displayTitle?: string
   result: string
   description: string
   format: string
@@ -23,6 +24,7 @@ export const AWARDS: Award[] = [
   {
     slug: 'n0v4ctf-2026',
     title: 'N0v4CTF 2026',
+    displayTitle: 'Nova CTF 2026',
     result: '1위',
     description: 'NovaRun이 주최한 24시간 온라인 Jeopardy 방식 CTF입니다. 팀이 웹 해킹, 포너블, 리버싱, 암호, 디지털 포렌식 등 여러 분야의 문제를 풀어 점수를 겨룹니다.',
     format: '온라인 Jeopardy CTF',
