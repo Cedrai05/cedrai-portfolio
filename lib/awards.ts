@@ -30,7 +30,7 @@ export const AWARDS: Award[] = [
     format: '온라인 Jeopardy CTF',
     organizer: 'NovaRun',
     team: 'CaffeineAddiction',
-    officialUrl: 'https://n0v4ctf.devs.surf/',
+    officialUrl: 'https://ctftime.org/event/3512/',
     certificateUrl: '/awards/n0v4ctf-2026-cedrai.pdf',
   },
 ]
