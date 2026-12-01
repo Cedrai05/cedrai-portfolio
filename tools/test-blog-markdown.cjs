@@ -17,6 +17,22 @@ loaded.paths = Module._nodeModulePaths(path.dirname(filename))
 loaded._compile(compiled, filename)
 const { parseBlogMarkdown } = loaded.exports
 
+const writingFilename = path.resolve(__dirname, '../lib/blog-writing.ts')
+const writingSource = fs.readFileSync(writingFilename, 'utf8')
+const writingCompiled = ts.transpileModule(writingSource, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
+}).outputText
+const writingModule = new Module(writingFilename, module)
+writingModule.filename = writingFilename
+writingModule.paths = Module._nodeModulePaths(path.dirname(writingFilename))
+writingModule.require = function (id) {
+  if (id === '@/lib/blog-markdown') return loaded.exports
+  if (id.startsWith('@/lib/')) return {}
+  return Module.prototype.require.call(this, id)
+}
+writingModule._compile(writingCompiled, writingFilename)
+const { renderBlogMarkdown } = writingModule.exports
+
 function render(markdown) {
   const { raw, restoreMath } = parseBlogMarkdown(markdown, new Renderer())
   const clean = sanitizeHtml(raw, {
@@ -58,4 +74,14 @@ assert.match(literals, /\$5 and \$6/)
 const unsafe = render('==<img src="x" onerror="alert(1)">== \\(\\href{javascript:alert(1)}{bad}\\)')
 assert.doesNotMatch(unsafe, /onerror=|href="javascript:/)
 
-console.log('Blog Markdown math, emphasis, highlighting, checklist, and escaping OK')
+const asset = `${'a'.repeat(64)}.png`
+const actualRenderer = renderBlogMarkdown({
+  slug: 'blog-test', title: 'Test', category: 'CTF/Wargame', topic: 'CryptoHack',
+  summary: '', tags: [], isSecret: false, assets: [asset],
+  markdown: `![figure](attachment:${asset})\n\n> [problem URL](https://aes.cryptohack.org/ecbcbcwtf/)\n\n$P_1 = D_K(C_1) \\oplus IV$`,
+}, true)
+assert.match(actualRenderer, /src="\/api\/native-blog\/assets\?preview=1&amp;name=/)
+assert.match(actualRenderer, /<a href="https:\/\/aes\.cryptohack\.org\/ecbcbcwtf\/"/)
+assert.match(actualRenderer, /class="katex"/)
+
+console.log('Blog Markdown rendering, attachments, links, math, emphasis, highlighting, checklist, and escaping OK')

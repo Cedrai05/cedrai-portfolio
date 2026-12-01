@@ -47,10 +47,10 @@ export function renderBlogMarkdown(input:WritingInput,preview=false) {
     if(name&&!assets.has(name)){missingImage=true;return ''}
     return `<img ${name?`data-native-src="${name}"`:`src="${escape(href)}"`} alt="${escape(text)}"${title?` title="${escape(title)}"`:''}>`
   }
-  renderer.link=({href,tokens,title})=>{
+  renderer.link=function({href,tokens,title}){
     const name=href.startsWith('attachment:')?href.slice(11):null
     if(name&&!assets.has(name)){missingFile=true;return ''}
-    return `<a ${name?`data-native-href="${name}" download`: `href="${escape(href)}"`}${title?` title="${escape(title)}"`:''}>${renderer.parser.parseInline(tokens)}</a>`
+    return `<a ${name?`data-native-href="${name}" download`: `href="${escape(href)}"`}${title?` title="${escape(title)}"`:''}>${this.parser.parseInline(tokens)}</a>`
   }
   const {raw,restoreMath}=parseBlogMarkdown(input.markdown,renderer)
   if(missingImage)throw new BlogInputError('본문에서 사용한 첨부 이미지를 업로드해 주세요.')

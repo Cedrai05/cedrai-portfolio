@@ -25,7 +25,9 @@ export async function POST(request:NextRequest) {
     if(body.mode==='publish')revalidateTag(WRITTEN_CATALOG_TAG,{expire:0})
     return NextResponse.json({post:metadata,href:body.mode==='draft'?`/blog/write?draft=${metadata.slug}`:postHref(metadata),draft:body.mode==='draft'},{headers})
   } catch(error) {
-    const status=error instanceof BlogInputError?error.status:error instanceof SyntaxError?400:503
-    return NextResponse.json({error:error instanceof BlogInputError?error.message:status===400?'입력 내용을 확인해 주세요.':'저장하지 못했습니다. 잠시 후 다시 시도해 주세요.'},{status,headers})
+    const conflict=error instanceof Error&&'status' in error&&error.status===409
+    const status=error instanceof BlogInputError?error.status:error instanceof SyntaxError?400:conflict?409:503
+    if(status===503)console.error('Blog write failed:',error)
+    return NextResponse.json({error:error instanceof BlogInputError?error.message:conflict?(error as Error).message:status===400?'입력 내용을 확인해 주세요.':'저장하지 못했습니다. 잠시 후 다시 시도해 주세요.'},{status,headers})
   }
 }
