@@ -13,7 +13,6 @@
   let curtainTimers = [];
   let summoning = false;
   let toastTimer;
-  let lastTrail = 0;
   let guardian;
   let patronusLoginTimer;
   const inertWhileOpen = [];
@@ -51,13 +50,11 @@
       const bounds = homeSigil.getBoundingClientRect();
       homeSigil.style.setProperty('--tilt-x', `${Math.max(-13, Math.min(13, (event.clientX - bounds.left - bounds.width / 2) / 14))}deg`);
       homeSigil.style.setProperty('--tilt-y', `${Math.max(-13, Math.min(13, (bounds.top + bounds.height / 2 - event.clientY) / 14))}deg`);
-      if (Date.now() - lastTrail > 95) { spark(event.clientX, event.clientY); lastTrail = Date.now(); }
     });
     home.addEventListener('pointerleave', () => {
       homeSigil.style.setProperty('--tilt-x', '0deg');
       homeSigil.style.setProperty('--tilt-y', '0deg');
     });
-    home.addEventListener('pointerdown', event => { if (!home.hidden) spark(event.clientX, event.clientY, true); });
   }
 
   const remember = (key, value) => {

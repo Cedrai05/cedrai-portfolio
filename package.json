@@ -8,10 +8,13 @@
     "start": "next start",
     "lint": "next lint",
     "test:dependency-security": "node tools/test-dependency-security.cjs",
-    "test:content-access": "node tools/test-content-access.cjs"
+    "test:content-access": "node tools/test-content-access.cjs",
+    "test:blog-markdown": "node tools/test-blog-markdown.cjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",
+    "highlight.js": "^11.12.0",
+    "katex": "^0.19.1",
     "marked": "^18.1.2",
     "next": "^16.4.6",
     "react": "^19.0.0",

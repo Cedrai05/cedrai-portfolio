@@ -1,0 +1,21 @@
+@media (hover:hover) and (pointer:fine) {
+  html.wand-cursor-ready body,
+  html.wand-cursor-ready body * { cursor:url('/archive/wand-cursor.png') 2 2,auto!important; }
+  html.wand-cursor-ready body :is(a,button,label,summary,select,[role=button],input[type=checkbox],input[type=radio],input[type=button],input[type=submit]) { cursor:url('/archive/wand-cursor.png') 2 2,pointer!important; }
+  html.wand-cursor-ready body :is(textarea,[contenteditable=true],input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=file])) { cursor:text!important; }
+}
+
+.wand-spell-layer { position:fixed;inset:0;z-index:10000;overflow:hidden;pointer-events:none;contain:layout style paint;color:var(--house-spark,#d0edbd); }
+.wand-spell-burst,.wand-spell-mote,.wand-spell-stroke,.wand-spell-word { position:absolute;pointer-events:none; }
+.wand-spell-burst { width:40px;height:40px;border:1px solid currentColor;border-radius:50%;box-shadow:0 0 12px color-mix(in srgb,currentColor 55%,transparent),inset 0 0 10px color-mix(in srgb,currentColor 25%,transparent);animation:wand-burst .62s ease-out forwards; }
+.wand-spell-burst::before,.wand-spell-burst::after { content:'✦';position:absolute;color:currentColor;text-shadow:0 0 12px currentColor; }
+.wand-spell-burst::before { left:14px;top:5px;font:24px/1 Georgia,serif; }
+.wand-spell-burst::after { left:4px;top:23px;font:12px/1 Georgia,serif; }
+.wand-spell-mote { width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:0 0 8px 3px color-mix(in srgb,currentColor 65%,transparent);animation:wand-mote .72s ease-out forwards; }
+.wand-spell-stroke { height:3px;border-radius:999px;background:linear-gradient(90deg,transparent,currentColor 35%,#fff9df);box-shadow:0 0 8px color-mix(in srgb,currentColor 80%,transparent);transform-origin:left center;animation:wand-stroke .45s ease-out forwards; }
+.wand-spell-word { color:currentColor;white-space:nowrap;font:600 12px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;text-shadow:0 0 8px currentColor,0 1px 3px #07110f;animation:wand-word .75s ease-out forwards; }
+@keyframes wand-burst { from { opacity:.95;transform:translate(-50%,-50%) scale(.25) rotate(-25deg); } to { opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(30deg); } }
+@keyframes wand-mote { from { opacity:1;transform:translate(-50%,-50%) scale(1); } to { opacity:0;transform:translate(calc(-50% + var(--mote-x)),calc(-50% + var(--mote-y))) scale(.2); } }
+@keyframes wand-stroke { from { opacity:.95; } to { opacity:0; } }
+@keyframes wand-word { from { opacity:0;transform:translate(0,4px); } 20% { opacity:.9; } to { opacity:0;transform:translate(8px,-16px); } }
+@media (prefers-reduced-motion:reduce) { .wand-spell-layer { display:none; } }
