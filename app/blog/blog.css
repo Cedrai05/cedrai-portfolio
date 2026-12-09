@@ -412,7 +412,7 @@ html[data-house='hufflepuff'] .archive-route-content .blog-page--article{--folio
 .blog-page--writer .blog-editor__heading .small-label,
 .blog-page--article .article-category{margin:0;color:var(--acc);font:italic 22px 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em}
 .archive-route-content .blog-page--writer .blog-editor__heading h1,
-.archive-route-content .blog-page--article .article-view__heading h1{max-width:100%;margin:7px 0 10px;color:var(--txw);font:500 clamp(43px,6vw,76px)/1.08 'Cormorant Garamond','SchoolSafetyWizard',Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+.archive-route-content .blog-page--article .article-view__heading h1{max-width:100%;margin:7px 0 10px;color:var(--txw);font:500 clamp(43px,6vw,76px)/1.08 'Cormorant Garamond','SchoolSafetyWizard',Georgia,serif;letter-spacing:-.035em;overflow-wrap:break-word;word-break:normal}
 .blog-page--writer .blog-editor__heading>p:last-child{margin:0;color:var(--tx2);font:400 18px 'SchoolSafetyWizard',serif}
 .archive-route-content .blog-page--writer .blog-editor__fields,
 .archive-route-content .blog-page--writer .blog-editor__preview,
@@ -503,6 +503,9 @@ html[data-house='hufflepuff'] .archive-route-content .blog-page--article{--folio
   .archive-route-content .blog-page--writer .blog-editor__actions>.primary-button{grid-column:1/-1}
   .archive-route-content .blog-page--writer .blog-editor__toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
   .archive-route-content .blog-page--writer .blog-editor .blog-editor__file{grid-column:1/-1}
+}
+@media(max-width:380px){
+  .archive-route-content .blog-page--article .article-view__heading h1{font-size:clamp(30px,10vw,34px);line-height:1.2}
 }
 
 /* The blog starts below the site header, so a negative offset leaves this link visible. */

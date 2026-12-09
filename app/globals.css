@@ -115,9 +115,9 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; bac
 .scanner-pulse { animation: pulse-dot 2s ease-in-out infinite; }
 .scanner-sweep { animation: scanner-spin 2.8s linear infinite; transform-origin: center; }
 .typed-cursor::after { content: '▋'; color: var(--acc); animation: cursor-blink 1s step-end infinite; }
-nav { height: 68px !important; padding: 0 clamp(1rem, 4vw, 4rem) !important; background: rgba(13,14,12,.84) !important; border-bottom: 1px solid rgba(115,191,255,.2) !important; backdrop-filter: blur(18px); }
-[data-theme='light'] nav { background: rgba(241,246,251,.84) !important; }
-nav a:first-child, nav .nav-desktop a, nav .nav-desktop button, nav > div:last-child button { font-size: 13px !important; }
+.site-content > nav[aria-label='주 메뉴'] { height: 68px !important; padding: 0 clamp(1rem, 4vw, 4rem) !important; background: rgba(13,14,12,.84) !important; border-bottom: 1px solid rgba(115,191,255,.2) !important; backdrop-filter: blur(18px); }
+[data-theme='light'] .site-content > nav[aria-label='주 메뉴'] { background: rgba(241,246,251,.84) !important; }
+.site-content > nav[aria-label='주 메뉴'] a:first-child, .site-content > nav[aria-label='주 메뉴'] .nav-desktop a, .site-content > nav[aria-label='주 메뉴'] .nav-desktop button, .site-content > nav[aria-label='주 메뉴'] > div:last-child button { font-size: 13px !important; }
 section { padding-left: clamp(1rem, 5vw, 5rem) !important; padding-right: clamp(1rem, 5vw, 5rem) !important; }
 #about { min-height: 560px; display: flex; align-items: center; padding-top: clamp(4rem, 10vw, 8rem) !important; padding-bottom: clamp(4rem, 10vw, 8rem) !important; }
 .hero-grid { width: 100%; max-width: 1120px; margin: 0 auto; grid-template-columns: minmax(0, 1fr) 210px !important; gap: clamp(2rem, 8vw, 8rem) !important; }
@@ -291,7 +291,7 @@ footer { padding: 1.3rem clamp(1rem, 5vw, 5rem) !important; background: transpar
   :root { --header-height: 60px; --rail-width: 0px; }
   .site-content { margin-left: 0; }
   .profile-rail { display: none; }
-  nav { height: 60px !important; }
+  .site-content > nav[aria-label='주 메뉴'] { height: 60px !important; }
   #about { min-height: 0; padding-top: 4.5rem !important; padding-bottom: 4rem !important; }
   .hero-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
   .scanner-wrap { width: 130px !important; height: 130px !important; justify-self: start; }
