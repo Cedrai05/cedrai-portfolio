@@ -11,7 +11,7 @@ const panelSpells = {
   contact: ['Alohomora', '편지를 보낼 길을 엽니다']
 };
 let content = { posts: [], topicGroups: {}, events: [], todos: [], nowPosts: [], projects: [], now: null };
-let activeFilter = new URLSearchParams(location.search).get('saved') === '1' ? 'saved' : 'all';
+let activeFilter = new URLSearchParams(location.search).get('saved') === '1' ? 'saved' : '';
 let activeTopic = 'all';
 let visiblePosts = 6;
 let contentLoaded = false;
@@ -19,11 +19,23 @@ let calendarDate = new Date();
 const dateFormat = new Intl.DateTimeFormat('en-US', { year:'numeric', month:'long', day:'numeric' });
 const categoryLabels = { 'CTF/Wargame':'CTF / WARGAME', '블로그/기술문서':'TECH NOTES', '논문/컨퍼런스':'PAPERS / CONFERENCES' };
 const filterSlugs = { all:'all', 'CTF/Wargame':'ctf', tech:'tech', '논문/컨퍼런스':'papers', '개발':'dev', 'Bug Bounty':'bug-bounty', '공모전/자격증':'other', saved:'saved' };
+const categoryCatalog = [
+  { filter:'all', title:'전체 기록', label:'COMPLETE ARCHIVE' },
+  { filter:'CTF/Wargame', title:'CTF / Wargame', label:'CAPTURE THE FLAG' },
+  { filter:'tech', title:'기술 문서', label:'TECH NOTES' },
+  { filter:'논문/컨퍼런스', title:'논문 / 컨퍼런스', label:'PAPERS & TALKS' },
+  { filter:'개발', title:'개발', label:'DEVELOPMENT' },
+  { filter:'Bug Bounty', title:'Bug Bounty', label:'VULNERABILITY NOTES' },
+  { filter:'공모전/자격증', title:'공모전 / 자격증', label:'CHALLENGES & CERTS' },
+  { filter:'saved', title:'내 서재', label:'SAVED NOTES' }
+];
 const displayTitle = post => post.title;
 const displayCategory = category => categoryLabels[category] || category;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mapLoader = $('#map-loader');
 let finishMapReturn = null;
+
+$('.journal-shell').insertAdjacentHTML('afterbegin', `<div class="journal-category-intro" id="journal-category-intro"><span>01 — THE ENCHANTED SHELF</span></div><div class="journal-selection-head" id="journal-selection-head" hidden><div class="journal-selection-copy"><button type="button" id="journal-category-back">← RETURN TO SHELF</button><h3 id="journal-selection-name"></h3></div><div class="summoned-volume" aria-hidden="true"><i></i><span>✦</span><i></i></div></div>`);
 
 if (document.documentElement.classList.contains('map-loading')) {
   $('#entrance').inert = true;
@@ -45,6 +57,19 @@ if (document.documentElement.classList.contains('map-loading')) {
 $('#skip-map-loader').addEventListener('click', () => finishMapReturn?.(true));
 
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+function categoryForFilter(filter) { return filter === 'tech' ? '블로그/기술문서' : filter; }
+function postsForFilter(filter) {
+  if (filter === 'all') return content.posts;
+  if (filter === 'saved') return content.posts.filter(post => window.fieldNotes.isSaved(post.slug));
+  const category = categoryForFilter(filter);
+  return content.posts.filter(post => post.category === category);
+}
+function topicsForFilter(filter) {
+  const posts = postsForFilter(filter);
+  const configured = content.topicGroups[categoryForFilter(filter)] || [];
+  const fromPosts = [...new Set(posts.map(post => post.topic).filter(Boolean))];
+  return [...configured.filter(topic => fromPosts.includes(topic)), ...fromPosts.filter(topic => !configured.includes(topic))];
+}
 function showPanel(name, push = true) {
   const page = pages.has(name) ? name : 'home';
   $('#entrance').hidden = true;
@@ -211,9 +236,25 @@ if (location.pathname !== '/' || location.hash || wasEntered) {
 }
 
 function renderPosts() {
+  const shell = $('.journal-shell');
+  const selected = Boolean(activeFilter);
+  shell.classList.toggle('has-selection', selected);
+  $('#journal-category-intro').hidden = selected;
+  $('#journal-selection-head').hidden = !selected;
+  $('.journal-caption').hidden = !selected;
+  $('#post-list').hidden = !selected;
+  if (!selected) {
+    $('#journal-topics').hidden = true;
+    $('#journal-shelf-note').hidden = true;
+    $('#post-list').replaceChildren();
+    $('#more-posts').hidden = true;
+    return;
+  }
+
+  const category = categoryCatalog.find(item => item.filter === activeFilter);
+  $('#journal-selection-name').textContent = category?.title || activeFilter;
   const search = $('#post-search').value.trim().toLocaleLowerCase();
-  const matchesFilter = post => activeFilter === 'all' || (activeFilter === 'saved' ? window.fieldNotes.isSaved(post.slug) : post.category === (activeFilter === 'tech' ? '블로그/기술문서' : activeFilter));
-  const available = content.posts.filter(matchesFilter);
+  const available = postsForFilter(activeFilter);
   renderTopics(available);
   $('#journal-shelf-note').hidden = activeFilter !== 'saved';
   const list = available.filter(post => (activeTopic === 'all' || post.topic === activeTopic) && (`${post.title} ${post.category} ${post.topic || ''} ${post.summary || ''}`).toLocaleLowerCase().includes(search));
@@ -226,7 +267,7 @@ function renderPosts() {
   $('#more-posts').hidden = list.length <= visiblePosts;
 }
 function renderTopics(available) {
-  const category = activeFilter === 'tech' ? '블로그/기술문서' : activeFilter;
+  const category = categoryForFilter(activeFilter);
   const configured = content.topicGroups[category];
   const counts = new Map();
   available.forEach(post => { if (post.topic) counts.set(post.topic, (counts.get(post.topic) || 0) + 1); });
@@ -247,7 +288,12 @@ function renderJournalDesk() {
     '공모전/자격증': content.posts.filter(post => post.category === '공모전/자격증').length,
     saved: content.posts.filter(post => window.fieldNotes.isSaved(post.slug)).length
   };
-  Object.entries(counts).forEach(([key, count]) => { $(`[data-count="${key}"]`).textContent = count; });
+  categoryCatalog.forEach((category,index) => {
+    const button = $(`.filter[data-filter="${category.filter}"]`);
+    if (!button) return;
+    const topics = topicsForFilter(category.filter).slice(0, 4);
+    button.innerHTML = `<span class="category-card__index">${String(index + 1).padStart(2,'0')}</span><span class="category-card__body"><small>${escapeHtml(category.label)}</small><strong lang="${/[가-힣]/.test(category.title) ? 'ko' : 'en'}">${escapeHtml(category.title)}</strong><em>${topics.length ? topics.map(escapeHtml).join(' · ') : '아직 분류된 주제가 없습니다.'}</em></span><span class="category-card__count"><b data-count="${escapeHtml(category.filter)}">${counts[category.filter]}</b><small>NOTES</small></span><span class="category-card__arrow" aria-hidden="true">↗</span>`;
+  });
   const last = content.posts.find(post => post.slug === window.fieldNotes.getLast());
   const progress = last && window.fieldNotes.getProgress(last.slug);
   $('#journal-resume').hidden = !last || !progress || progress >= 95;
@@ -258,7 +304,7 @@ function renderJournalDesk() {
   }
 }
 function journalHash() {
-  if (activeTopic === 'all' && (activeFilter === 'all' || activeFilter === 'saved')) return '';
+  if (!activeFilter || (activeTopic === 'all' && activeFilter === 'saved')) return '';
   return `#${filterSlugs[activeFilter]}${activeTopic === 'all' ? '' : `/${encodeURIComponent(activeTopic)}`}`;
 }
 function journalUrl() {
@@ -271,7 +317,7 @@ function syncJournalFiltersFromLocation() {
   const saved = new URLSearchParams(location.search).get('saved') === '1';
   const match = /^#([^/#]+)(?:\/([^/#]+))?$/.exec(location.hash);
   const filter = match && Object.keys(filterSlugs).find(key => filterSlugs[key] === match[1]);
-  activeFilter = filter || (saved ? 'saved' : 'all');
+  activeFilter = filter || (saved ? 'saved' : '');
   activeTopic = 'all';
   if (filter && match[2]) {
     try { activeTopic = decodeURIComponent(match[2]); } catch { activeTopic = 'all'; }
@@ -292,12 +338,55 @@ function pushJournalFilters() {
 $('#post-search').addEventListener('input', () => { visiblePosts=6; renderPosts(); });
 syncJournalFiltersFromLocation();
 $$('.filter').forEach(button => button.addEventListener('click', () => {
+  const shell = $('.journal-shell');
+  const opening = $('#book-opening');
+  if (shell.classList.contains('is-summoning')) return;
   $$('.filter').forEach(item => { item.classList.remove('active'); item.setAttribute('aria-pressed','false'); });
-  button.classList.add('active'); button.setAttribute('aria-pressed','true');
-  activeFilter=button.dataset.filter; activeTopic='all'; visiblePosts=6; renderPosts();
-  pushJournalFilters();
-  if(!reducedMotion.matches) { $('#post-list').classList.remove('list-enter'); void $('#post-list').offsetWidth; $('#post-list').classList.add('list-enter'); }
+  button.classList.add('active','summoning'); button.setAttribute('aria-pressed','true');
+  const resetOpening = () => {
+    opening.hidden = true;
+    opening.classList.remove('is-opening','is-revealing');
+    opening.style.removeProperty('--book');
+    opening.style.removeProperty('--book-dark');
+    opening.style.removeProperty('--book-gold');
+  };
+  const revealVolume = () => {
+    shell.classList.remove('is-summoning');
+    shell.removeAttribute('aria-busy');
+    button.classList.remove('summoning');
+    activeFilter=button.dataset.filter; activeTopic='all'; visiblePosts=6; renderPosts();
+    pushJournalFilters();
+    if (!reducedMotion.matches) {
+      opening.classList.remove('is-opening');
+      opening.classList.add('is-revealing');
+      $('#post-list').classList.remove('list-enter');
+      void $('#post-list').offsetWidth;
+      $('#post-list').classList.add('list-enter');
+      window.setTimeout(resetOpening, 260);
+    }
+  };
+  if (reducedMotion.matches) revealVolume();
+  else {
+    const bookStyle = getComputedStyle(button);
+    ['--book','--book-dark','--book-gold'].forEach(property => opening.style.setProperty(property, bookStyle.getPropertyValue(property)));
+    $('#book-opening-label').textContent = button.querySelector('.category-card__body small')?.textContent || 'THE HIDDEN ARCHIVE';
+    $('#book-opening-title').textContent = button.querySelector('.category-card__body strong')?.textContent || 'FIELD NOTES';
+    opening.hidden = false;
+    opening.classList.remove('is-revealing');
+    void opening.offsetWidth;
+    opening.classList.add('is-opening');
+    shell.classList.add('is-summoning');
+    shell.setAttribute('aria-busy','true');
+    window.setTimeout(revealVolume, 1320);
+  }
 }));
+$('#journal-category-back').addEventListener('click', () => {
+  activeFilter=''; activeTopic='all'; visiblePosts=6; $('#post-search').value='';
+  $$('.filter').forEach(item => { item.classList.remove('active'); item.setAttribute('aria-pressed','false'); });
+  renderPosts();
+  pushJournalFilters();
+  $('.filter')?.focus({preventScroll:true});
+});
 $('#journal-topic-options').addEventListener('click', event => {
   const button = event.target.closest('[data-topic]');
   if (!button) return;
