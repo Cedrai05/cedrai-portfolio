@@ -15,7 +15,6 @@
   const crest = document.querySelector('.archway-crest');
   const slytherinCrest = crest?.innerHTML;
   const pickers = [...document.querySelectorAll('[data-house-picker]')];
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let voiceEnabled = true;
   try { voiceEnabled = localStorage.getItem('cedrai-house-voice') !== 'off'; } catch {}
   let sortingTimer;
@@ -36,7 +35,8 @@
   reveal.setAttribute('role', 'dialog');
   reveal.setAttribute('aria-modal', 'true');
   reveal.setAttribute('aria-label', 'The Sorting Hat');
-  reveal.innerHTML = `<div class="sorting-reveal__aura" aria-hidden="true"></div><div class="sorting-reveal__stars" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div><div class="sorting-reveal__content"><span class="sorting-reveal__eyebrow">THE SORTING HAT</span><div class="sorting-reveal__hat" aria-hidden="true"><svg viewBox="0 0 240 230"><path class="sorting-reveal__hat-crown" d="M113 18c-21 35-23 61-50 89-10 11-17 26-19 51 38 20 115 25 154-1-10-21-22-40-37-56-13-14-24-42-48-83Z"/><path class="sorting-reveal__hat-fold" d="M113 18c9 23 7 44-2 60 25 2 45 12 55 30M63 107c19-7 42-7 58 1M82 125c9-6 18-5 26 0m28 0c9-6 18-5 26 0"/><path class="sorting-reveal__hat-face" d="M91 151c14 7 24 6 31-2 8 8 19 9 32 1-8 18-18 26-32 26-14 0-24-8-31-25Z"/><path class="sorting-reveal__hat-brim" d="M42 157c-23 4-36 12-35 23 3 19 50 30 111 31 62 0 112-12 115-31 1-13-15-21-41-25-40 23-108 24-150 2Z"/></svg></div><p class="sorting-reveal__line"></p><strong class="sorting-reveal__house" aria-live="assertive"></strong><span class="sorting-reveal__after">YOUR HOUSE HAS BEEN REVEALED</span></div><button class="sorting-reveal__skip" type="button">SKIP ↗</button>`;
+  reveal.tabIndex = -1;
+  reveal.innerHTML = `<div class="sorting-reveal__aura" aria-hidden="true"></div><div class="sorting-reveal__stars" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div><div class="sorting-reveal__content"><span class="sorting-reveal__eyebrow">THE SORTING HAT</span><div class="sorting-reveal__hat" aria-hidden="true"><svg viewBox="0 0 240 230"><path class="sorting-reveal__hat-crown" d="M113 18c-21 35-23 61-50 89-10 11-17 26-19 51 38 20 115 25 154-1-10-21-22-40-37-56-13-14-24-42-48-83Z"/><path class="sorting-reveal__hat-fold" d="M113 18c9 23 7 44-2 60 25 2 45 12 55 30M63 107c19-7 42-7 58 1M82 125c9-6 18-5 26 0m28 0c9-6 18-5 26 0"/><path class="sorting-reveal__hat-face" d="M91 151c14 7 24 6 31-2 8 8 19 9 32 1-8 18-18 26-32 26-14 0-24-8-31-25Z"/><path class="sorting-reveal__hat-brim" d="M42 157c-23 4-36 12-35 23 3 19 50 30 111 31 62 0 112-12 115-31 1-13-15-21-41-25-40 23-108 24-150 2Z"/></svg></div><p class="sorting-reveal__line"></p><strong class="sorting-reveal__house" aria-live="assertive"></strong><span class="sorting-reveal__after">YOUR HOUSE HAS BEEN REVEALED</span></div>`;
   document.body.append(reveal);
   const voiceButtons = [...document.querySelectorAll('[data-house-voice]')];
 
@@ -78,11 +78,12 @@
       reveal.classList.remove('is-visible', 'is-announced', 'is-leaving');
       sortingBackground.splice(0).forEach(element => { element.inert = false; });
       focusTarget?.focus();
-    }, reducedMotion.matches ? 0 : 320);
+    }, 320);
   }
 
   function startSorting(id, sourceToggle) {
     if (sortingHouse) return;
+    if (!window.archiveMotionEnabled()) { setHouse(id, true); sourceToggle.focus(); return; }
     sortingHouse = id;
     returnFocusTo = sourceToggle;
     const house = houses[id];
@@ -97,15 +98,14 @@
     });
     void reveal.offsetWidth;
     reveal.classList.add('is-visible');
-    reveal.querySelector('.sorting-reveal__skip').focus();
+    reveal.focus();
     speakSorting(house);
     const announce = () => {
       setHouse(id, true);
       reveal.classList.add('is-announced');
     };
-    if (reducedMotion.matches) announce();
-    else sortingTimer = window.setTimeout(announce, 850);
-    finishTimer = window.setTimeout(() => finishSorting(), reducedMotion.matches ? 1800 : 3400);
+    sortingTimer = window.setTimeout(announce, 850);
+    finishTimer = window.setTimeout(() => finishSorting(), 3400);
   }
 
   function closePickers(returnFocus = false) {
@@ -153,7 +153,6 @@
       syncVoiceButtons();
       return;
     }
-    if (event.target.closest('.sorting-reveal__skip')) { finishSorting(true); return; }
     const toggle = event.target.closest('.house-picker__toggle');
     if (toggle) {
       const picker = toggle.closest('.house-picker');

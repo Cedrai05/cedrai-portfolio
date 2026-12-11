@@ -13,16 +13,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script>
+    window.archiveMotionSetting = 'on';
+    window.archiveMotionEnabled = () => {
+      let setting = window.archiveMotionSetting;
+      try { setting = localStorage.getItem('cedrai-animation') || setting; } catch {}
+      return setting !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    };
     try {
       const house = localStorage.getItem('cedrai-house');
       document.documentElement.dataset.house = ['slytherin','gryffindor','ravenclaw','hufflepuff'].includes(house) ? house : 'slytherin';
-      if (location.pathname === '/' && !location.hash && sessionStorage.getItem('cedrai-entered') !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('map-loading');
+      if (location.pathname === '/' && !location.hash && sessionStorage.getItem('cedrai-entered') !== '1' && window.archiveMotionEnabled()) document.documentElement.classList.add('map-loading');
     } catch {
       document.documentElement.dataset.house = 'slytherin';
-      if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('map-loading');
+      if (location.pathname === '/' && !location.hash && window.archiveMotionEnabled()) document.documentElement.classList.add('map-loading');
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=enchanted-bookshelf-8">
+  <link rel="stylesheet" href="style.css?v=motion-switch-1">
   <link rel="stylesheet" href="houses.css?v=enchanted-9">
   <link rel="stylesheet" href="dock.css?v=responsive-2">
   <link rel="stylesheet" href="enchanted.css?v=responsive-2">
@@ -32,14 +38,14 @@
   <link rel="stylesheet" href="login.css?v=login-3">
   <link rel="stylesheet" href="spells.css?v=spell-effects-1">
   <link rel="stylesheet" href="wand-cursor.css?v=wand-4">
-  <script src="houses.js?v=enchanted-9" defer></script>
-  <script src="magic.js?v=skip-transitions-1" defer></script>
+  <script src="houses.js?v=animation-toggle-1" defer></script>
+  <script src="magic.js?v=animation-toggle-1" defer></script>
   <script src="wand-cursor.js?v=wand-4" defer></script>
   <script src="field-notes.js?v=notes-1" defer></script>
   <script src="login.js?v=login-3" defer></script>
   <script src="spell-archive.js?v=complete-1" defer></script>
   <script src="spells.js?v=complete-1" defer></script>
-  <script src="app.js?v=enchanted-bookshelf-6" defer></script>
+  <script src="app.js?v=animation-toggle-1" defer></script>
   <script src="work-portraits.js?v=portraits-10" defer></script>
   <script src="quotes.js?v=quotes-random-2" defer></script>
 </head>
@@ -56,7 +62,7 @@
       </div>
     </div>
   </div>
-  <div class="spell-gate" id="spell-gate" aria-hidden="true" inert><div class="spell-gate__scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="spell-gate__rune">✧</div><span class="spell-gate__name" id="spell-gate-name">Revelio</span><small id="spell-gate-caption"></small><button class="spell-gate__skip" id="skip-spell-gate" type="button" aria-label="화면 전환 건너뛰기">SKIP <span aria-hidden="true">↗</span></button></div>
+  <div class="spell-gate" id="spell-gate" aria-hidden="true" inert><div class="spell-gate__scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="spell-gate__rune">✧</div><span class="spell-gate__name" id="spell-gate-name">Revelio</span><small id="spell-gate-caption"></small></div>
   <div class="map-loader" id="map-loader" role="status" aria-label="Revelio">
     <div class="map-loader__folds" aria-hidden="true"></div>
     <svg class="map-loader__drawing" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -98,7 +104,6 @@
     </svg>
     <div class="map-loader__inscription" aria-hidden="true"><strong>Revelio</strong></div>
     <div class="map-loader__progress" aria-hidden="true"><i></i></div>
-    <button class="map-loader__skip" id="skip-map-loader" type="button">SKIP INTRO <span aria-hidden="true">↗</span></button>
   </div>
   <section class="entrance" id="entrance" aria-labelledby="entrance-title">
     <div class="entrance-wash" aria-hidden="true"></div>
@@ -115,16 +120,16 @@
         <div class="panel-head"><span>THE <span data-house-name>SLYTHERIN</span> ARCHIVE</span><span>CHAPTER 00 / THE MAP</span></div>
         <div class="home-intro">
           <div class="home-magic" id="home-magic" aria-hidden="true"><div class="enchanted-candles"><span class="floating-candle" style="--c-x:8%;--c-y:8%;--c-delay:-1s;--c-scale:.8"><i></i></span><span class="floating-candle" style="--c-x:29%;--c-y:32%;--c-delay:-3.6s;--c-scale:.65"><i></i></span><span class="floating-candle" style="--c-x:66%;--c-y:0%;--c-delay:-2s;--c-scale:.95"><i></i></span><span class="floating-candle" style="--c-x:91%;--c-y:30%;--c-delay:-4.7s;--c-scale:.72"><i></i></span></div></div>
-          <div class="home-intro__copy"><p class="overline">THE MAP HAS OPENED</p><h1 lang="en">Homenum<br><em>Revelio</em></h1><p class="home-oath"><span lang="en">I solemnly swear that I'm up to no good.</span><span>나는 천하의 멍텅구리임을 엄숙히 선언합니다.</span></p><div class="home-intro__marks"><span>COMPUTER SCIENCE</span><i>✦</i><span>DIGITAL FORENSICS</span></div><button class="hero-cast" data-spell="lumos" type="button"><span class="hero-cast__label">CAST LUMOS</span><i aria-hidden="true">✧</i></button></div>
+          <div class="home-intro__copy"><p class="overline">THE MAP HAS OPENED</p><h1 lang="en">Homenum<br><em>Revelio</em></h1><p class="home-oath"><span lang="en">I solemnly swear that I'm up to no good.</span><span>나는 천하의 멍텅구리임을 엄숙히 선언합니다.</span></p><div class="home-intro__marks"><span>COMPUTER SCIENCE</span><i>✦</i><span>DIGITAL FORENSICS</span></div><button class="archive-motion-toggle" id="animation-toggle" type="button" aria-pressed="true"><span class="archive-motion-toggle__mark" aria-hidden="true">✦</span><span class="archive-motion-toggle__label">이동 애니메이션</span><span class="archive-motion-toggle__track" aria-hidden="true"><span></span></span><span class="archive-motion-toggle__state" aria-hidden="true">ON</span></button></div>
           <button class="home-sigil" type="button" data-spell="lumos" aria-label="Cast Lumos"><span class="home-sigil__halo" aria-hidden="true"></span><span class="home-sigil__ring" aria-hidden="true"><span>✦</span><img class="home-sigil__portrait" src="/Suguru%20Geto.jpeg" alt="" decoding="async"><small>ARCANA · CÉDRAI · 2026</small></span><span class="home-sigil__orbit" aria-hidden="true">✧</span><span class="home-sigil__hint" aria-hidden="true">TOUCH TO CAST LUMOS</span></button>
         </div>
-        <div class="chapter-grid" aria-label="Explore the archive">
-          <button class="chapter-card" data-panel="about"><span class="chapter-no">01 / PROFILE</span><span class="chapter-icon">◈</span><strong>The Seeker</strong><span class="chapter-whisper">봉인된 나의 이야기를 펼치다</span><span class="chapter-action">CAST REVELIO ↗</span><span class="card-secret" data-revelio hidden>THE DOSSIER UNSEALED</span></button>
-          <button class="chapter-card" data-panel="work"><span class="chapter-no">02 / WORK</span><span class="chapter-icon">⌕</span><strong>Fieldwork</strong><span class="chapter-whisper">흩어진 활동의 흔적을 소환하다</span><span class="chapter-action">CAST ACCIO ↗</span><span class="card-secret" data-revelio hidden>TRACES FOUND</span></button>
-          <button class="chapter-card" data-panel="journal"><span class="chapter-no">03 / BLOG · JOURNAL</span><span class="chapter-icon">⌁</span><strong>Field Notes</strong><span class="chapter-whisper">투명 잉크에 숨은 기록을 드러내다</span><span class="chapter-action">CAST APARECIUM ↗</span><span class="card-secret" data-revelio hidden>INK REVEALED</span></button>
-          <button class="chapter-card" data-panel="calendar"><span class="chapter-no">04 / CALENDAR</span><span class="chapter-icon">◇</span><strong>The Almanac</strong><span class="chapter-whisper">시간 속에 잠든 기록을 깨우다</span><span class="chapter-action">CAST TEMPUS ↗</span><span class="card-secret" data-revelio hidden>TIME UNFOLDS</span></button>
-          <button class="chapter-card" data-panel="now"><span class="chapter-no">05 / NOW</span><span class="chapter-icon">✧</span><strong>At This Moment</strong><span class="chapter-whisper">지금 이 순간에 작은 불빛을 밝히다</span><span class="chapter-action">CAST LUMOS ↗</span><span class="card-secret" data-revelio hidden>A LIGHT IN THE DARK</span></button>
-          <button class="chapter-card" data-panel="contact"><span class="chapter-no">06 / CONTACT</span><span class="chapter-icon">↗</span><strong>Send an Owl</strong><span class="chapter-whisper">부엉이에게 편지를 실어 보내다</span><span class="chapter-action">CAST ALOHOMORA ↗</span><span class="card-secret" data-revelio hidden>THE PATH IS OPEN</span></button>
+        <div class="chapter-grid" aria-label="메뉴 둘러보기">
+          <button class="chapter-card" data-panel="about"><span class="chapter-no">01 / PROFILE</span><span class="chapter-icon" aria-hidden="true">◈</span><span class="chapter-card__body"><strong>프로필</strong><span class="chapter-card__english" lang="en">The Seeker</span></span><span class="chapter-action"><span>프로필 보기</span><small>REVELIO</small><b aria-hidden="true">↗</b></span><span class="card-secret" data-revelio hidden>THE DOSSIER UNSEALED</span></button>
+          <button class="chapter-card" data-panel="work"><span class="chapter-no">02 / WORK</span><span class="chapter-icon" aria-hidden="true">⌕</span><span class="chapter-card__body"><strong>프로젝트·활동</strong><span class="chapter-card__english" lang="en">Fieldwork</span></span><span class="chapter-action"><span>활동 보기</span><small>ACCIO</small><b aria-hidden="true">↗</b></span><span class="card-secret" data-revelio hidden>TRACES FOUND</span></button>
+          <button class="chapter-card" data-panel="journal"><span class="chapter-no">03 / BLOG · JOURNAL</span><span class="chapter-icon" aria-hidden="true">⌁</span><span class="chapter-card__body"><strong>블로그·기록</strong><span class="chapter-card__english" lang="en">Field Notes</span></span><span class="chapter-action"><span>글 읽기</span><small>APARECIUM</small><b aria-hidden="true">↗</b></span><span class="card-secret" data-revelio hidden>INK REVEALED</span></button>
+          <button class="chapter-card" data-panel="calendar"><span class="chapter-no">04 / CALENDAR</span><span class="chapter-icon" aria-hidden="true">◇</span><span class="chapter-card__body"><strong>일정</strong><span class="chapter-card__english" lang="en">The Almanac</span></span><span class="chapter-action"><span>일정 보기</span><small>TEMPUS</small><b aria-hidden="true">↗</b></span><span class="card-secret" data-revelio hidden>TIME UNFOLDS</span></button>
+          <button class="chapter-card" data-panel="now"><span class="chapter-no">05 / NOW</span><span class="chapter-icon" aria-hidden="true">✧</span><span class="chapter-card__body"><strong>최근 근황</strong><span class="chapter-card__english" lang="en">At This Moment</span></span><span class="chapter-action"><span>근황 보기</span><small>LUMOS</small><b aria-hidden="true">↗</b></span><span class="card-secret" data-revelio hidden>A LIGHT IN THE DARK</span></button>
+          <button class="chapter-card" data-panel="contact"><span class="chapter-no">06 / CONTACT</span><span class="chapter-icon" aria-hidden="true">↗</span><span class="chapter-card__body"><strong>연락처</strong><span class="chapter-card__english" lang="en">Send an Owl</span></span><span class="chapter-action"><span>연락처 보기</span><small>ALOHOMORA</small><b aria-hidden="true">↗</b></span><span class="card-secret" data-revelio hidden>THE PATH IS OPEN</span></button>
         </div>
         <button class="secret-route" id="secret-route" data-revelio data-spell="accio" type="button" hidden><span>✦</span> A SECRET PASSAGE HAS APPEARED <small>OPEN A RANDOM FIELD NOTE ↗</small></button>
       </section>

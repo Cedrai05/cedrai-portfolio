@@ -8,8 +8,8 @@
   const home = document.getElementById('home');
   const homeSigil = document.querySelector('.home-sigil');
   const homeMagic = document.getElementById('home-magic');
+  const animationToggle = document.getElementById('animation-toggle');
   let busy = false;
-  let finishCurtain;
   let curtainTimers = [];
   let summoning = false;
   let toastTimer;
@@ -107,9 +107,21 @@
     button.querySelector('small').textContent = enabled ? '빛을 거두기' : '아카이브에 빛 밝히기';
     button.setAttribute('aria-pressed', String(enabled));
     if (homeSigil) { homeSigil.setAttribute('aria-label', enabled ? 'Cast Nox' : 'Cast Lumos'); homeSigil.setAttribute('aria-pressed', String(enabled)); }
-    const heroCast = document.querySelector('.hero-cast');
-    if (heroCast) { heroCast.querySelector('.hero-cast__label').textContent = enabled ? 'CAST NOX' : 'CAST LUMOS'; heroCast.setAttribute('aria-pressed', String(enabled)); }
   };
+  const syncAnimationToggle = () => {
+    const enabled = window.archiveMotionEnabled();
+    animationToggle.setAttribute('aria-pressed', String(enabled));
+    animationToggle.setAttribute('aria-label', `이동 애니메이션 ${enabled ? '켜짐, 누르면 끄기' : '꺼짐, 누르면 켜기'}`);
+    animationToggle.querySelector('.archive-motion-toggle__state').textContent = enabled ? 'ON' : 'OFF';
+  };
+  animationToggle.addEventListener('click', () => {
+    const next = !window.archiveMotionEnabled();
+    window.archiveMotionSetting = next ? 'on' : 'off';
+    try { localStorage.setItem('cedrai-animation', window.archiveMotionSetting); } catch {}
+    syncAnimationToggle();
+  });
+  reducedMotion.addEventListener('change', syncAnimationToggle);
+  syncAnimationToggle();
   const setRevelio = enabled => {
     document.body.classList.toggle('revelio-active', enabled);
     document.querySelectorAll('[data-revelio]').forEach(element => { element.hidden = !enabled; });
@@ -124,13 +136,11 @@
     gate.setAttribute('aria-hidden', 'true');
     gate.inert = true;
     busy = false;
-    finishCurtain = null;
   };
-  document.getElementById('skip-spell-gate').addEventListener('click', () => finishCurtain?.());
 
   window.magicCurtain = (spell, caption, action, leaving = false, scene = 'journal') => {
     if (busy) return;
-    if (reducedMotion.matches) { action(); return; }
+    if (!window.archiveMotionEnabled()) { action(); return; }
     busy = true;
     document.getElementById('spell-gate-name').textContent = spell;
     document.getElementById('spell-gate-caption').textContent = caption;
@@ -146,13 +156,6 @@
       acted = true;
       action();
       if (!leaving) curtainTimers.push(setTimeout(hideCurtain, 420));
-    };
-    finishCurtain = () => {
-      const shouldRunAction = !acted;
-      acted = true;
-      document.getElementById('skip-spell-gate').blur();
-      hideCurtain();
-      if (shouldRunAction) action();
     };
     curtainTimers.push(setTimeout(runAction, 560));
     if (leaving) curtainTimers.push(setTimeout(hideCurtain, 1800));

@@ -31,7 +31,6 @@ const categoryCatalog = [
 ];
 const displayTitle = post => post.title;
 const displayCategory = category => categoryLabels[category] || category;
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mapLoader = $('#map-loader');
 let finishMapReturn = null;
 
@@ -54,7 +53,6 @@ if (document.documentElement.classList.contains('map-loading')) {
 } else {
   mapLoader.hidden = true;
 }
-$('#skip-map-loader').addEventListener('click', () => finishMapReturn?.(true));
 
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
 function categoryForFilter(filter) { return filter === 'tech' ? '블로그/기술문서' : filter; }
@@ -77,7 +75,7 @@ function showPanel(name, push = true) {
   $$('.panel').forEach(panel => { panel.hidden = panel.dataset.page !== page; panel.classList.remove('panel-enter'); });
   const active = $(`.panel[data-page="${page}"]`);
   active.querySelector('.chapter-title')?.setAttribute('data-incantation', panelSpells[page][0]);
-  if (!reducedMotion.matches) { void active.offsetWidth; active.classList.add('panel-enter'); }
+  if (window.archiveMotionEnabled()) { void active.offsetWidth; active.classList.add('panel-enter'); }
   $$('[data-panel]').forEach(button => {
     const selected = button.dataset.panel === page;
     button.classList.toggle('selected', selected);
@@ -89,7 +87,7 @@ function showPanel(name, push = true) {
 }
 function walkHome(push = true) {
   if (finishMapReturn) return;
-  if (reducedMotion.matches) { showPanel('home', push); return; }
+  if (!window.archiveMotionEnabled()) { showPanel('home', push); return; }
 
   const route = mapLoader.querySelector('.map-loader__return-route');
   const trail = mapLoader.querySelector('.map-loader__return-steps');
@@ -108,20 +106,19 @@ function walkHome(push = true) {
   marker.setAttribute('cy', start.y);
   mapLoader.querySelector('.map-loader__inscription strong').textContent = 'Finite';
   mapLoader.setAttribute('aria-label', 'Finite — returning to the map');
-  $('#skip-map-loader').firstChild.textContent = 'SKIP WALK ';
   mapLoader.classList.remove('is-leaving');
   mapLoader.classList.add('is-returning');
   mapLoader.hidden = false;
   document.documentElement.classList.add('map-returning');
   $('#app-shell').inert = true;
 
-  function leaveMap(immediate = false) {
+  function leaveMap() {
     if (finished) return;
     finished = true;
     cancelAnimationFrame(frameId);
     finishMapReturn = null;
     showPanel('home', push);
-    if (!immediate) mapLoader.classList.add('is-leaving');
+    mapLoader.classList.add('is-leaving');
     const finish = () => {
       mapLoader.hidden = true;
       mapLoader.classList.remove('is-leaving', 'is-returning');
@@ -129,8 +126,7 @@ function walkHome(push = true) {
       $('#app-shell').inert = false;
       $('.archive-mark').focus({preventScroll:true});
     };
-    if (immediate) finish();
-    else window.setTimeout(finish, 620);
+    window.setTimeout(finish, 620);
   }
   finishMapReturn = leaveMap;
 
@@ -170,7 +166,7 @@ function openPanel(name) {
   window.magicCurtain(spell, caption, () => showPanel(page), false, page);
 }
 function enter() {
-  $('#entrance').classList.add('opening');
+  if (window.archiveMotionEnabled()) $('#entrance').classList.add('opening');
   try { sessionStorage.setItem('cedrai-entered','1'); } catch {}
   window.magicCurtain('Alohomora', '', () => showPanel('home'), false, 'entrance');
 }
@@ -356,7 +352,7 @@ $$('.filter').forEach(button => button.addEventListener('click', () => {
     button.classList.remove('summoning');
     activeFilter=button.dataset.filter; activeTopic='all'; visiblePosts=6; renderPosts();
     pushJournalFilters();
-    if (!reducedMotion.matches) {
+    if (window.archiveMotionEnabled()) {
       opening.classList.remove('is-opening');
       opening.classList.add('is-revealing');
       $('#post-list').classList.remove('list-enter');
@@ -365,7 +361,7 @@ $$('.filter').forEach(button => button.addEventListener('click', () => {
       window.setTimeout(resetOpening, 260);
     }
   };
-  if (reducedMotion.matches) revealVolume();
+  if (!window.archiveMotionEnabled()) revealVolume();
   else {
     const bookStyle = getComputedStyle(button);
     ['--book','--book-dark','--book-gold'].forEach(property => opening.style.setProperty(property, bookStyle.getPropertyValue(property)));
@@ -407,7 +403,7 @@ $('#post-list').addEventListener('click', event => {
     return;
   }
   const link=event.target.closest('a.post-row');
-  if(!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || reducedMotion.matches) return;
+  if(!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || !window.archiveMotionEnabled()) return;
   event.preventDefault();
   window.location.href = link.href;
 });

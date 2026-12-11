@@ -133,9 +133,7 @@ html:not([data-house="slytherin"]) .home-sigil__ring:after{border-color:color-mi
 html:not([data-house="slytherin"]) .home-sigil__ring b,
 html:not([data-house="slytherin"]) .home-sigil__ring small,
 html:not([data-house="slytherin"]) .home-sigil__orbit{color:var(--house-accent)}
-html:not([data-house="slytherin"]) .hero-cast,
 html:not([data-house="slytherin"]) .spellbook__toggle{border-color:var(--house-border);color:var(--house-text);background:linear-gradient(130deg,var(--house-mid),var(--house-deep));box-shadow:0 8px 26px #0008,0 0 20px color-mix(in srgb,var(--house-accent) 23%,transparent)}
-html:not([data-house="slytherin"]) .hero-cast:hover,
 html:not([data-house="slytherin"]) .spellbook__toggle:hover{background:var(--house-mid2);box-shadow:0 0 28px color-mix(in srgb,var(--house-accent) 45%,transparent)}
 html:not([data-house="slytherin"]) .chapter-card{background:linear-gradient(135deg,var(--house-paper),var(--house-paper2));box-shadow:3px 4px 0 color-mix(in srgb,var(--house-accent) 38%,#555),8px 12px 22px #0008}
 html:not([data-house="slytherin"]) .chapter-card:hover,
@@ -316,7 +314,6 @@ html:not([data-house="slytherin"]) .spellbook__toggle span{color:var(--house-acc
 .sorting-reveal__house{display:block;max-width:100%;margin:2px 0 0;color:var(--sorting-accent);font:600 clamp(48px,8.4vw,118px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em;text-shadow:0 0 22px color-mix(in srgb,var(--sorting-accent) 50%,transparent),0 3px 20px #0009;opacity:0;transform:scale(.62) translateY(18px);filter:blur(8px)}
 .sorting-reveal.is-announced .sorting-reveal__house{animation:sorting-shout .68s cubic-bezier(.14,1.3,.25,1) both}.sorting-reveal.is-announced .sorting-reveal__hat-face{transform:scaleY(1.42)}.sorting-reveal.is-announced .sorting-reveal__hat{animation:sorting-hat-shout .45s ease both}.sorting-reveal.is-announced .sorting-reveal__aura:before{animation:sorting-burst .65s ease-out both}
 .sorting-reveal__after{display:block;margin-top:17px;color:color-mix(in srgb,var(--sorting-accent) 84%,#fff);font:600 12px 'Cormorant Garamond',Georgia,serif;letter-spacing:.25em;opacity:0;transition:opacity .5s ease .35s}.sorting-reveal.is-announced .sorting-reveal__after{opacity:.85}
-.sorting-reveal__skip{position:absolute;z-index:2;top:25px;right:clamp(20px,5vw,70px);border:1px solid color-mix(in srgb,var(--sorting-accent) 56%,transparent);padding:10px 16px;color:#f5ebd7;background:#121a17a6;font:600 12px 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em}.sorting-reveal__skip:hover{background:var(--sorting-core);border-color:var(--sorting-accent)}
 @keyframes sorting-aura{to{transform:rotate(360deg)}}
 @keyframes sorting-ink{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @keyframes sorting-hat-think{from{transform:rotate(-3deg) translateY(1px)}to{transform:rotate(3deg) translateY(-7px)}}
