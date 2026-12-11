@@ -16,7 +16,10 @@ const chapters: Record<string, { number: string; eyebrow: string; title: string;
 
 export default function ArchiveRouteHeader({ pathname }: { pathname: string }) {
   const award = pathname.startsWith('/activities/awards/') ? getAward(pathname.slice('/activities/awards/'.length)) : undefined
-  const chapter = award ? { number: '01', eyebrow: 'ABOUT / AWARDS', title: award.displayTitle ?? award.title, description: `${award.result} · 수상 기록` } : chapters[pathname] || (pathname.startsWith('/activities') || pathname.startsWith('/club')
+  const competition = pathname === '/activities/competitions/chungcheong-cyber'
+    ? { number: '02', eyebrow: 'COMPETITION / 2026', title: '충청권 사이버보안 경진대회', description: '대회 기록을 모아 두는 페이지입니다.' }
+    : undefined
+  const chapter = award ? { number: '01', eyebrow: 'ABOUT / AWARDS', title: award.displayTitle ?? award.title, description: `${award.result} · 수상 기록` } : competition || chapters[pathname] || (pathname.startsWith('/activities') || pathname.startsWith('/club')
     ? { number: '02', eyebrow: 'FIELD RECORDS', title: 'Fieldwork', description: '공부와 활동의 흔적을 펼쳐봅니다.' }
     : { number: '03', eyebrow: 'THE SEALED DESK', title: 'The Archive', description: '기록의 다음 장을 펼쳐봅니다.' })
   return <div className={`archive-route-head${award ? ' archive-route-head--award' : ''}`}><div className="archive-route-head__top"><span>✦ &nbsp; CHAPTER {chapter.number}</span><a href="/">← ALL CHAPTERS</a></div><div className="archive-route-head__title"><span>{chapter.eyebrow}</span><h1>{chapter.title}</h1><p>{chapter.description}</p></div></div>

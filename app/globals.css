@@ -393,9 +393,73 @@ body::before { background:radial-gradient(ellipse at 90% 5%, color-mix(in srgb,v
 .archive-route-content #schedule [style*='color: rgb(255, 107, 107)'],.archive-route-content #schedule [style*='color: rgb(126, 200, 255)']{color:var(--acc2)!important}
 @media(max-width:800px){.archive-route-content #schedule .split-grid{grid-template-columns:minmax(0,1fr)!important}}
 
+/* Keep competition records on the same page grid as their chapter heading. */
+.archive-route-content .page-main > section.competition-page {
+  width: 100%; max-width: 1330px !important; min-height: 0;
+  margin-inline: auto; padding-inline: 5% !important;
+}
+.archive-route-content .competition-page__note {
+  max-width: 760px; padding: clamp(28px, 4vw, 48px);
+  border: 1px solid #b4bfaf;
+  background: linear-gradient(140deg, #f5efdf, #e2e6dd);
+  box-shadow: 9px 13px 29px #0003;
+  color: #263f31;
+}
+.archive-route-content .competition-page__note span {
+  display: block; padding-bottom: 13px; border-bottom: 1px solid #b4bfaf;
+  font: 600 15px 'Cormorant Garamond', Georgia, serif; letter-spacing: .15em;
+}
+.archive-route-content .competition-page__note p {
+  margin: 24px 0 28px; color: #263f31;
+  font: 400 clamp(18px, 2vw, 24px)/1.7 'SchoolSafetyWizard', serif;
+}
+.archive-route-content .competition-page__note small {
+  color: #627968; font: 400 15px/1.5 'SchoolSafetyWizard', serif;
+}
+html[data-house='ravenclaw'] .archive-route-content .competition-page__note { border-color: #a9b9c5; background: linear-gradient(140deg, #f7f1e4, #dee5e9); color: #263f58; }
+html[data-house='ravenclaw'] .archive-route-content .competition-page__note :is(p,small) { color: #263f58; }
+
 /* Functional routes share the compact archive navigation. */
 .archive-site-header{max-width:1330px;height:76px;margin-inline:auto;padding-inline:5%;justify-content:space-between;border-bottom:0;background:transparent;position:relative}
 .archive-site-links{display:none}
 .archive-site-menu-button{display:block}
 .archive-mobile-menu{position:fixed;top:72px;right:max(5%,calc((100vw - 1330px)/2 + 66px));z-index:105;display:grid;width:min(430px,calc(100vw - 20px));padding:16px;background:#efe8d3;border:1px solid #aebd9c;box-shadow:0 25px 55px #0008}
 @media(max-width:640px){.archive-site-header{height:68px;padding-inline:5%}.archive-mobile-menu{top:66px;right:10px}}
+
+/* Direct chapter routes use the same stationery as the archive map. */
+.archive-route-content { --chapter-paper: #efe8d3; --chapter-paper2: #dce2ce; --chapter-ink: #25442c; --chapter-rule: #b7c5a4; }
+html[data-house='ravenclaw'] .archive-route-content { --chapter-paper: #f5efdf; --chapter-paper2: #dce4e9; --chapter-ink: #263f58; --chapter-rule: #a9b9c5; }
+html[data-house='gryffindor'] .archive-route-content { --chapter-paper: #f5e7cd; --chapter-paper2: #ead7ba; --chapter-ink: #54212a; --chapter-rule: #d7af6b; }
+html[data-house='hufflepuff'] .archive-route-content { --chapter-paper: #f5ebd0; --chapter-paper2: #e8d9a9; --chapter-ink: #514019; --chapter-rule: #c9b169; }
+.archive-route-content #contact.contact-chapter { padding-top: 0 !important; }
+.contact-chapter__cards { display: block; max-width: 1040px; border-top: 1px solid color-mix(in srgb,var(--acc) 46%,transparent); }
+.contact-chapter__cards a { display: grid; grid-template-columns: 175px minmax(0,1fr) minmax(150px,240px) 28px; gap: 20px; align-items: center; min-height: 114px; min-width: 0; padding: 20px 9px; border-bottom: 1px solid color-mix(in srgb,var(--acc) 34%,transparent); color: var(--txw); text-decoration: none; transition: padding-left .2s,background .2s; }
+.contact-chapter__cards a:hover,.contact-chapter__cards a:focus-visible { padding-left: 20px; background: color-mix(in srgb,var(--acc) 7%,transparent); }
+.contact-chapter__cards span { color: var(--acc); font: 600 16px 'Cormorant Garamond',Georgia,serif; letter-spacing: .14em; white-space: nowrap; }
+.contact-chapter__cards strong { font: 400 clamp(23px,2.5vw,32px)/1.35 'SchoolSafetyWizard',serif; }
+.contact-chapter__cards small { color: var(--tx2); font: 400 17px/1.4 'Cormorant Garamond','SchoolSafetyWizard',serif; overflow-wrap: anywhere; }
+.contact-chapter__cards b { color: var(--acc); font: 400 27px Georgia,serif; }
+.archive-route-content .page-main > section.now-page-section { max-width: 1110px !important; padding-top: 0 !important; }
+.now-page__toolbar { display: flex; justify-content: flex-end; margin-bottom: 22px; }
+.now-page__entries { display: grid; gap: clamp(24px,3vw,34px); }
+.now-page__entry,.now-page__empty {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(30px,4vw,48px) clamp(32px,5vw,60px);
+  border: 1px solid #aaa08d; border-radius: 2px;
+  background-color: #f1e8d2;
+  background-image: linear-gradient(180deg,#fffdf01f,transparent 60%),var(--paper-image,url('/archive/textures/parchment-warm.jpg'));
+  background-size: cover; background-position: center,center var(--paper-position,25%);
+  color: #293a47; box-shadow: 0 11px 28px #0003,inset 0 0 0 1px #fff9eb55;
+}
+.now-page__entry::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--paper-patina); mix-blend-mode: multiply; }
+.now-page__entry:nth-child(5n + 1) { --paper-image: url('/archive/textures/parchment-warm.jpg'); --paper-position: 8%; --paper-patina: radial-gradient(ellipse 160px 105px at 0 100%,#7853332b,transparent 85%); }
+.now-page__entry:nth-child(5n + 2) { --paper-image: url('/archive/textures/parchment-cool.jpg'); --paper-position: 12%; --paper-patina: radial-gradient(ellipse 180px 105px at 100% 0,#80684724,transparent 85%); }
+.now-page__entry:nth-child(5n + 3) { --paper-image: url('/archive/textures/parchment-warm.jpg'); --paper-position: 92%; --paper-patina: radial-gradient(ellipse 130px 110px at 100% 100%,#79543a24,transparent 83%); }
+.now-page__entry:nth-child(5n + 4) { --paper-image: url('/archive/textures/parchment-cool.jpg'); --paper-position: 84%; --paper-patina: radial-gradient(ellipse 155px 120px at 0 16%,#7c624227,transparent 84%); }
+.now-page__entry:nth-child(5n + 5) { --paper-image: url('/archive/textures/parchment-warm.jpg'); --paper-position: 48%; --paper-patina: radial-gradient(ellipse 160px 90px at 80% 100%,#7d54302b,transparent 86%); }
+.now-page__entry-head { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 11px; border-bottom: 1px solid #6d625254; }
+.now-page__entry-head time { color: #635240; font: italic 500 clamp(22px,2.5vw,30px)/1.15 'Cormorant Garamond','SchoolSafetyWizard',serif; }
+.now-page__entry-head time small { margin-left: 10px; font: 400 14px 'SchoolSafetyWizard',serif; }
+.now-page__entry-head > span { color: #716a5f; font: 600 12px 'Cormorant Garamond',Georgia,serif; letter-spacing: .13em; white-space: nowrap; }
+.now-page__entry > p { position: relative; margin: clamp(20px,2.6vw,30px) 0 0; color: #293a47; font: 400 clamp(17px,1.6vw,21px)/1.95 'SchoolSafetyWizard',serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media(max-width:700px){.contact-chapter__cards a{grid-template-columns:minmax(0,1fr) 30px;gap:5px 16px;min-height:0;padding:22px 4px}.contact-chapter__cards :is(span,strong,small){grid-column:1}.contact-chapter__cards b{grid-column:2;grid-row:1/4}.now-page__entry-head{align-items:flex-start;flex-direction:column;gap:5px}}
