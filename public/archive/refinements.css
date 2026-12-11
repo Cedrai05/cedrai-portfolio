@@ -1,0 +1,106 @@
+/* A quiet manuscript surface within the house archive. */
+#now .chapter-title::after,
+#contact .chapter-title::after { content: none; }
+
+#now .now-layout { display: block; max-width: 1000px; }
+#now .now-history { display: grid; gap: clamp(24px, 3vw, 34px); margin: 0; border: 0; }
+#now .now-history__entry {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: clamp(30px, 4vw, 48px) clamp(32px, 5vw, 60px);
+  border: 1px solid #aaa08d;
+  border-radius: 2px;
+  background-color: #f1e8d2;
+  background-image: linear-gradient(180deg, #fffdf01f, transparent 60%), var(--paper-image, url('/archive/textures/parchment-warm.jpg'));
+  background-size: cover;
+  background-position: center, center var(--paper-position, 25%);
+  color: #293a47;
+  box-shadow: 0 11px 28px #0003, inset 0 0 0 1px #fff9eb55;
+}
+#now .now-history__entry::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--paper-patina);
+  mix-blend-mode: multiply;
+}
+#now .now-history__entry:nth-child(5n + 1) {
+  --paper-image: url('/archive/textures/parchment-warm.jpg');
+  --paper-position: 8%;
+  --paper-patina: radial-gradient(ellipse 160px 105px at 0 100%, #7853332b, transparent 85%);
+}
+#now .now-history__entry:nth-child(5n + 2) {
+  --paper-image: url('/archive/textures/parchment-cool.jpg');
+  --paper-position: 12%;
+  --paper-patina: radial-gradient(ellipse 180px 105px at 100% 0, #80684724, transparent 85%);
+}
+#now .now-history__entry:nth-child(5n + 3) {
+  --paper-image: url('/archive/textures/parchment-warm.jpg');
+  --paper-position: 92%;
+  --paper-patina: radial-gradient(ellipse 130px 110px at 100% 100%, #79543a24, transparent 83%);
+}
+#now .now-history__entry:nth-child(5n + 4) {
+  --paper-image: url('/archive/textures/parchment-cool.jpg');
+  --paper-position: 84%;
+  --paper-patina: radial-gradient(ellipse 155px 120px at 0 16%, #7c624227, transparent 84%);
+}
+#now .now-history__entry:nth-child(5n + 5) {
+  --paper-image: url('/archive/textures/parchment-warm.jpg');
+  --paper-position: 48%;
+  --paper-patina: radial-gradient(ellipse 160px 90px at 80% 100%, #7d54302b, transparent 86%);
+}
+#now .now-history__heading {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 15px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #6d625254;
+}
+#now .now-history__heading span { color: #635240; font: italic 500 clamp(22px, 2.5vw, 30px)/1.15 'Cormorant Garamond', Georgia, serif; }
+#now .now-history__heading small { color: #716a5f; font: 600 12px 'Cormorant Garamond', Georgia, serif; letter-spacing: .13em; white-space: nowrap; }
+#now .now-history__entry p {
+  position: relative;
+  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  color: #293a47;
+  font: 400 clamp(17px, 1.6vw, 21px)/1.95 'SchoolSafetyWizard', serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#now .archive-manage-link { margin-top: 28px; }
+@media (max-width: 700px) {
+  #now .now-history__heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+}
+
+/* Contact information reads as a directory, not a set of promo cards. */
+#contact .contact-options { display: block; max-width: 1040px; border-top: 1px solid color-mix(in srgb, var(--house-accent) 46%, transparent); }
+#contact .contact-options a,
+#contact .contact-options a:first-child {
+  position: relative; display: grid; grid-template-columns: 175px minmax(0, 1fr) minmax(150px, 240px) 28px;
+  gap: 20px; align-items: center; min-width: 0; min-height: 114px;
+  padding: 20px 9px; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--house-accent) 34%, transparent);
+  background: transparent; color: var(--house-text); box-shadow: none;
+  transition: padding-left .2s, background .2s;
+}
+#contact .contact-options a::before,
+#contact .contact-options a::after { content: none; }
+#contact .contact-options a:hover,
+#contact .contact-options a:focus-visible { padding-left: 20px; background: color-mix(in srgb, var(--house-accent) 7%, transparent); box-shadow: none; transform: none; }
+#contact .contact-options span { color: var(--house-accent); font: 600 16px 'Cormorant Garamond', Georgia, serif; letter-spacing: .14em; white-space: nowrap; }
+#contact .contact-options strong,
+#contact .contact-options a:first-child strong { margin: 0; color: var(--house-text); font: 400 clamp(23px, 2.5vw, 32px)/1.35 'SchoolSafetyWizard', serif; }
+#contact .contact-options small { color: var(--house-muted); font: 400 17px/1.4 'Cormorant Garamond', 'SchoolSafetyWizard', serif; overflow-wrap: anywhere; }
+#contact .contact-options b { position: static; width: auto; height: auto; border: 0; border-radius: 0; color: var(--house-accent); font: 400 27px Georgia, serif; }
+@media (max-width: 700px) {
+  #contact .contact-options a,
+  #contact .contact-options a:first-child { grid-template-columns: minmax(0, 1fr) 30px; gap: 5px 16px; min-height: 0; padding: 22px 4px; }
+  #contact .contact-options span,
+  #contact .contact-options strong,
+  #contact .contact-options small { grid-column: 1; }
+  #contact .contact-options b { grid-column: 2; grid-row: 1 / 4; }
+  #now .now-history__heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+}

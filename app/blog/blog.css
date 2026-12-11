@@ -594,6 +594,20 @@ html[data-house='hufflepuff'] .archive-route-content .blog-page--article{--folio
   box-decoration-break:clone;
 }
 
+/* Markdown headings descend consistently in both the editor preview and posts. */
+.archive-route-content .blog-page .article-body :is(h1,h2,h3,h4,h5,h6) {
+  font-family: 'SchoolSafetyWizard', 'Cormorant Garamond', serif !important;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.archive-route-content .blog-page .article-body h1 { font-size: clamp(30px, 3vw, 42px); }
+.archive-route-content .blog-page .article-body h2 { font-size: clamp(26px, 2.5vw, 34px); }
+.archive-route-content .blog-page .article-body h3 { font-size: clamp(22px, 2vw, 28px); }
+.archive-route-content .blog-page .article-body h4 { font-size: 21px; }
+.archive-route-content .blog-page .article-body h5 { font-size: 18px; }
+.archive-route-content .blog-page .article-body h6 { font-size: 16px; }
+
 .archive-route-content .blog-page .article-body .tistory-content mark,
 .archive-route-content .blog-page .article-body .tistory-content mark *{
   color:#f7f1e0!important;

@@ -423,6 +423,7 @@ function renderCalendar() {
   }
   $('#calendar-grid').innerHTML=html;
   $('#calendar-detail').textContent='날짜를 누르면 그날의 기록이 나타납니다.';
+  renderCalendarLedger();
 }
 $('#prev-month').addEventListener('click',()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()-1,1);renderCalendar()});
 $('#next-month').addEventListener('click',()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+1,1);renderCalendar()});
@@ -435,14 +436,13 @@ $('#calendar-grid').addEventListener('click',event=>{
   $('#calendar-detail').innerHTML=`<strong>${dateFormat.format(new Date(`${day.dataset.date}T12:00:00`))}</strong>${records.length||todos.length?[...records.map(item=>escapeHtml(item.title)+(item.description?` — ${escapeHtml(item.description)}`:'')),...todos.map(item=>`${item.done?'✓':'◇'} ${escapeHtml(item.content)}`)].join('<br>'):'이 날짜에는 기록이 없습니다.'}`;
 });
 function renderCalendarLedger() {
-  const rows=[...content.events.map(item=>({date:item.date,title:item.title,description:item.description,kind:'EVENT'})),...content.todos.map(item=>({date:item.date,title:item.content,description:item.done?'완료':'진행 중',kind:'TO DO'}))].sort((a,b)=>b.date.localeCompare(a.date));
-  $('#calendar-ledger-list').innerHTML=rows.length?rows.map(item=>`<div class="calendar-ledger__row"><span>${escapeHtml(item.date)} · ${item.kind}</span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.description)}</small></div>`).join(''):'아직 날짜가 적힌 기록이 없습니다.';
+  const monthKey=`${calendarDate.getFullYear()}-${String(calendarDate.getMonth()+1).padStart(2,'0')}-`;
+  const rows=[...content.events.map(item=>({date:item.date,title:item.title,description:item.description,kind:'EVENT'})),...content.todos.map(item=>({date:item.date,title:item.content,description:item.done?'완료':'진행 중',kind:'TO DO'}))].filter(item=>item.date.startsWith(monthKey)).sort((a,b)=>b.date.localeCompare(a.date));
+  $('#calendar-ledger-list').innerHTML=rows.length?rows.map(item=>`<div class="calendar-ledger__row"><span>${escapeHtml(item.date)} · ${item.kind}</span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.description)}</small></div>`).join(''):'선택한 달에는 기록이 없습니다.';
 }
 function renderNowHistory() {
   const rows=[...(content.nowPosts||[])].sort((a,b)=>b.created_at.localeCompare(a.created_at));
-  const latest=rows.shift();
-  if(latest){$('#now-date').textContent=dateFormat.format(new Date(latest.created_at));$('#now-text').textContent=latest.content;}
-  $('#now-history').innerHTML=rows.map(item=>`<article class="now-history__entry"><span>${escapeHtml(dateFormat.format(new Date(item.created_at)))}</span><p>${escapeHtml(item.content)}</p></article>`).join('');
+  $('#now-history').innerHTML=rows.length?rows.map((item,index)=>`<article class="now-history__entry"><div class="now-history__heading"><span>${escapeHtml(dateFormat.format(new Date(item.created_at)))}</span><small>${String(index+1).padStart(2,'0')} / NOW</small></div><p>${escapeHtml(item.content)}</p></article>`).join(''):'아직 기록이 없습니다.';
 }
 function renderProjects() {
   const projects=content.projects||[];
@@ -456,7 +456,7 @@ async function loadContent() {
     content=await response.json();
     contentLoaded = true;
     $('#journal-storage-notice').hidden = !content.storageUnavailable;
-    renderJournalDesk(); renderPosts(); renderCalendar(); renderCalendarLedger(); renderNowHistory(); renderProjects();
+    renderJournalDesk(); renderPosts(); renderCalendar(); renderNowHistory(); renderProjects();
   } catch {
     $('#post-list').innerHTML='<div class="empty-posts">기록을 불러오지 못했습니다.</div>';
     $('#calendar-detail').textContent='달력을 불러오지 못했습니다.';

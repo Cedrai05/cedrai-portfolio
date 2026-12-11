@@ -41,28 +41,12 @@ export default function Now() {
 
   const inputStyle: React.CSSProperties = {
     background: 'var(--bg3)', border: '1px solid var(--bd)', color: 'var(--tx)',
-    fontFamily: 'sans-serif', fontSize: '14px', padding: '10px 14px', outline: 'none', width: '100%',
+    fontFamily: 'SchoolSafetyWizard, serif', fontSize: '16px', padding: '10px 14px', outline: 'none', width: '100%',
   }
 
   return (
-    <section className="now-page-section" style={{ padding: '2rem', maxWidth: '700px', margin: '0 auto' }}>
-      <div className="sec-head" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1.5rem' }}>
-        <div className="sec-tag">NOW</div>
-        <div className="sec-rule" style={{ flex: 1, height: '1px', background: 'var(--bd)', position: 'relative' }}>
-          <div style={{ position: 'absolute', top: 0, left: 0, width: '40px', height: '1px', background: 'var(--acc)' }} />
-        </div>
-        <div className="sec-path" style={{ fontSize: '12px', color: 'var(--tx2)', letterSpacing: '.1em' }}>SYS://NOW</div>
-        {isAdmin && (
-          <button onClick={() => { setContent(''); setEditId(null); setShowForm(!showForm); setNotice(null) }}
-            className="btn-primary" style={{ fontSize: '11px', padding: '4px 10px' }}>
-            {showForm && !editId ? 'CANCEL' : '+ NEW'}
-          </button>
-        )}
-      </div>
-
-      <p style={{ fontSize: '13px', color: 'var(--tx2)', marginBottom: '1.5rem', fontFamily: 'sans-serif', lineHeight: 1.7 }}>
-        요즘 뭐하고 있는지 기록하는 공간이에요.
-      </p>
+    <section className="now-page-section">
+      {isAdmin && <div className="now-page__toolbar"><button onClick={() => { setContent(''); setEditId(null); setShowForm(!showForm); setNotice(null) }} className="btn-primary">{showForm && !editId ? '취소' : '＋ 새 기록'}</button></div>}
 
       {isAdmin && <Notice notice={notice} />}
 
@@ -79,17 +63,18 @@ export default function Now() {
         </div>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div className="now-page__entries">
         {posts.length === 0 && (
-          <div style={{ fontSize: '13px', color: 'var(--tx2)', letterSpacing: '.1em' }}>// 아직 기록이 없어요.</div>
+          <p className="now-page__empty">아직 기록이 없어요.</p>
         )}
-        {posts.map((p) => (
-          <div key={p.id} className="hud-corner" style={{ background: 'var(--bg2)', border: '1px solid var(--bd)', borderLeft: '2px solid var(--acc)', padding: '1.2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', marginBottom: '10px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '11px', color: 'var(--tx2)', letterSpacing: '.1em' }}>
+        {posts.map((p, index) => (
+          <article key={p.id} className="now-page__entry">
+            <div className="now-page__entry-head">
+              <time dateTime={p.created_at}>
                 {new Date(p.created_at).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}
-                {p.updated_at !== p.created_at && <span style={{ color: 'var(--acc3)', marginLeft: '8px' }}>수정됨</span>}
-              </span>
+                {p.updated_at !== p.created_at && <small>수정됨</small>}
+              </time>
+              <span>{String(index + 1).padStart(2, '0')} / NOW</span>
               {isAdmin && (
                 <div style={{ display: 'flex', gap: '6px' }}>
                   <button onClick={() => startEdit(p)} style={{ background: 'none', border: '1px solid var(--bd)', color: 'var(--tx2)', cursor: 'pointer', fontSize: '11px', padding: '2px 8px', fontFamily: 'inherit' }}>EDIT</button>
@@ -97,8 +82,8 @@ export default function Now() {
                 </div>
               )}
             </div>
-            <div style={{ fontSize: '15px', color: 'var(--tx)', fontFamily: 'sans-serif', lineHeight: 1.85, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{p.content}</div>
-          </div>
+            <p>{p.content}</p>
+          </article>
         ))}
       </div>
     </section>

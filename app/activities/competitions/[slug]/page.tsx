@@ -49,7 +49,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
         <div className="study-page__head"><div className="sec-tag">COMPETITION{competition.year ? ` / ${competition.year}` : ''}</div><div className="study-page__path">ACTIVITY://{slug.toUpperCase()}</div></div>
         <h1>{competition.title}<span>.</span></h1>
         {competition.status && <div className="competition-page__status">{competition.status}</div>}
-        <p className="study-page__intro">{competition.intro}</p>
+        {(competition.writeups?.length || blogPosts.length) ? <p className="study-page__intro">{competition.intro}</p> : <div className="competition-page__note"><span>FIELD RECORD / {competition.year || 'ARCHIVE'}</span><p>{competition.intro}</p><small>아직 공개된 상세 기록이 없습니다.</small></div>}
         {slug === 'msg-ctf' && (
           <div className="competition-details">
             <div><span>TEAM</span><strong>2명 공동 제작</strong></div>
