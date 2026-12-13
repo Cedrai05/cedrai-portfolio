@@ -671,7 +671,7 @@ html[data-house='hufflepuff'] .archive-route-content .blog-page--article{--folio
 .archive-route-content .blog-page .article-body .tistory-content pre .hljs-function{color:#a4d9e8!important}
 
 /* A balanced reader: a small field book, the manuscript, and a quiet live index. */
-.site-content:has(.blog-page--article){--article-reader-gap:clamp(22px,2vw,30px);--article-reader-inset:clamp(18px,3.2vw,48px);--article-reader-main:1100px;--article-reader-width:calc(406px + var(--article-reader-main) + var(--article-reader-gap) + var(--article-reader-gap))}
+.site-content:has(.blog-page--article){--article-reader-gap:clamp(22px,2vw,30px);--article-reader-inset:var(--archive-frame-inset);--article-reader-main:1100px;--article-reader-width:var(--archive-frame-width)}
 .site-content:has(.blog-page--article)>.archive-site-header{width:min(var(--article-reader-width),calc(100% - var(--article-reader-inset) - var(--article-reader-inset)));max-width:none;margin-inline:auto;padding-inline:0}
 .archive-route-content:has(.blog-page--article) .archive-route-head{max-width:calc(var(--article-reader-width) + var(--article-reader-inset) + var(--article-reader-inset));padding-inline:var(--article-reader-inset)}
 .archive-route-content:has(.blog-page--article) .archive-route-head__top{width:min(100%,var(--article-reader-width));margin-inline:auto}
