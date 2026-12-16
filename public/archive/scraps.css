@@ -1,0 +1,149 @@
+@font-face {
+  font-family: 'UnifrakturMaguntia';
+  src: url('/fonts/unifrakturmaguntia.woff2') format('woff2');
+  font-display: swap;
+}
+
+.journal-category-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#journal-bookmarks {
+  padding: 6px 0;
+  color: var(--house-ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+#journal-bookmarks:hover { text-decoration: underline; }
+#journal-bookmarks:focus-visible, .journal-shell.is-scrap :focus-visible { outline: 2px solid var(--house-ink); outline-offset: 3px; }
+.filter[data-filter="scrap"] em {
+  font: 400 16px/1.15 'UnifrakturMaguntia', Georgia, serif;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* Keep the book on its shelf. Only the open volume takes on newsprint. */
+#journal .journal-shell.is-scrap {
+  --press-ink: color-mix(in srgb, var(--house-ink) 32%, #1b1712);
+  --press-type: 'Cormorant Garamond', Georgia, serif;
+  --press-korean: 'SchoolSafetyWizard', 'Batang', serif;
+  container-type: inline-size;
+  scroll-margin-top: 90px;
+  padding: clamp(18px, 3vw, 44px);
+  color: var(--press-ink);
+  background: linear-gradient(color-mix(in srgb, var(--house-paper) 48%, transparent), transparent),
+    var(--house-paper) url('textures/parchment-warm.jpg') center / cover;
+  box-shadow: inset 0 0 0 6px var(--house-paper), inset 0 0 0 7px var(--press-ink), 0 14px 35px #0006;
+}
+.journal-shell.is-scrap::before, .journal-shell.is-scrap::after,
+.is-scrap .summoned-volume { display: none; }
+.is-scrap .journal-selection-head:not([hidden]) { display: block; padding: 0; min-height: 0; }
+.is-scrap .journal-selection-copy {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 0 0 10px;
+  border-bottom: 5px double;
+}
+.is-scrap .journal-selection-copy::after {
+  content: 'VOL. VIII';
+  justify-self: end;
+  font: 600 13px var(--press-type);
+  letter-spacing: .16em;
+}
+.is-scrap .journal-selection-copy > button { justify-self: start; border: 0; color: inherit; }
+.is-scrap .journal-selection-copy h3 { margin: 0; color: inherit; font: 400 24px var(--press-korean); letter-spacing: .12em; }
+.scrap-press { overflow-wrap: anywhere; word-break: keep-all; }
+.press-masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2cqi;
+  padding: 2.6cqi 0 1.6cqi;
+  text-align: center;
+  border-bottom: 3px solid;
+}
+.press-masthead div { font: 400 8.6cqi/1 'UnifrakturMaguntia', Georgia, serif; white-space: nowrap; }
+.press-masthead span {
+  padding: .8em 0;
+  border-block: 1px solid;
+  font: 600 clamp(11px, 1.15cqi, 17px)/1.3 var(--press-type);
+  letter-spacing: .13em;
+}
+.press-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 44px;
+  padding: 7px 0;
+  border-bottom: 5px double;
+  font: 400 15px var(--press-korean);
+}
+.press-strip span[lang] { margin-left: auto; font: 600 13px var(--press-type); letter-spacing: .18em; }
+#scrap-search { background: transparent; width: 160px; border: 0; border-bottom: 1px solid; color: inherit; padding: 5px; }
+#scrap-search::placeholder { color: var(--house-ink); }
+.scrap-press button { background: none; border: 1px solid; padding: 6px 12px; color: inherit; font: 400 15px var(--press-korean); }
+.scrap-press button:hover, #scrap-add, #scrap-editor button[type="submit"] { background: var(--house-mid); color: var(--house-paper); }
+#scrap-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.press-article {
+  padding-block: clamp(24px, 3cqi, 46px);
+  border-bottom: 1px solid;
+  font: 400 clamp(17px, 1.5cqi, 21px)/1.75 var(--press-korean);
+}
+.press-article:first-child, .press-empty { grid-column: 1 / -1; border-bottom: 5px double; }
+.press-article:first-child:has(aside) { display: grid; grid-template-columns: 3fr 2fr; gap: 3cqi; }
+.press-article:nth-child(even):not(:last-child) { border-right: 1px solid; padding-right: 3cqi; }
+.press-article:nth-child(odd):not(:first-child) { padding-left: 3cqi; }
+.press-article:nth-child(even):last-child { grid-column: 1 / -1; }
+.press-meta { display: flex; align-items: baseline; gap: 12px; font: 600 16px var(--press-type); letter-spacing: .06em; }
+.press-meta span { text-transform: uppercase; }
+.press-meta time { white-space: nowrap; margin-left: auto; }
+.press-article h4, .press-empty h4 { margin: 14px 0; font: 400 clamp(26px, 2.6cqi, 40px)/1.28 var(--press-korean); text-wrap: balance; }
+.press-article:first-child h4 { font-size: clamp(32px, 4cqi, 58px); }
+.press-article p { margin: 12px 0; white-space: pre-wrap; }
+.press-article a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.press-source { border-bottom: 1px solid; font-size: 16px; }
+.press-article aside { margin-top: 22px; border-top: 1px solid; padding-top: 18px; color: var(--house-ink); }
+.press-article:first-child aside { margin: 0; border: 0; border-left: 1px solid var(--press-ink); padding: 0 0 0 3cqi; }
+.press-article aside strong { font-size: 16px; }
+.press-empty { text-align: center; padding: clamp(40px, 6cqi, 88px) 10px; }
+.press-empty span { font-size: 24px; }
+.press-empty p { margin: 0; font: 400 18px/1.6 var(--press-korean); }
+#scrap-more { display: block; margin: 24px auto 0; }
+.scrap-press:has(#scrap-add[hidden]) [data-edit-scrap] { display: none; }
+#scrap-editor {
+  width: min(540px, 92vw);
+  padding: clamp(18px, 4vw, 32px);
+  border: 5px double;
+  background: var(--house-paper);
+  color: var(--house-ink);
+  font: 400 17px var(--press-korean);
+}
+#scrap-editor::backdrop { background: #0009; }
+#scrap-editor h4 { margin: 0; font-size: 26px; }
+#scrap-editor label { display: block; margin-top: 14px; }
+#scrap-editor :is(input,textarea) {
+  display: block; width: 100%; margin-top: 5px; padding: 8px;
+  background: #ffffff59; border: 1px solid; color: inherit; font: inherit; resize: vertical;
+}
+#scrap-editor form > div { display: flex; gap: 10px; justify-content: end; }
+#scrap-delete { margin-right: auto; }
+
+@container (max-width: 680px) {
+  .press-masthead { display: block; padding: 22px 0 14px; }
+  .press-masthead span, .press-strip span[lang] { display: none; }
+  .press-masthead div { font-size: 11cqi; }
+  .is-scrap .journal-selection-copy > button { font-size: 10px; white-space: normal; text-align: left; }
+  .is-scrap .journal-selection-copy h3 { font-size: 19px; }
+  .is-scrap .journal-selection-copy::after { font-size: 11px; }
+  .press-strip { justify-content: space-between; }
+  #scrap-search { width: 120px; }
+  #scrap-list, .press-article:first-child:has(aside) { display: block; }
+  #scrap-list .press-article { border-right: 0; padding-inline: 0; }
+  .press-article:first-child aside { border: 0; padding: 0; margin-top: 16px; }
+  .press-empty p { font-size: 16px; }
+}

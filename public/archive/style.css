@@ -525,7 +525,7 @@ body.lumos-active::after{content:'';position:fixed;inset:0;z-index:40;pointer-ev
   z-index:2;
   display:flex;
   min-width:0;
-  height:var(--book-height);
+  min-height:var(--book-height);
   padding:31px 13px 19px;
   border:1px solid color-mix(in srgb,var(--book-gold) 70%,var(--house-deep));
   border-radius:3px 8px 7px 3px;
@@ -585,7 +585,7 @@ body.lumos-active::after{content:'';position:fixed;inset:0;z-index:40;pointer-ev
   font:600 9px 'Cormorant Garamond',Georgia,serif;
   letter-spacing:.13em;
 }
-.category-card__body{display:flex;min-width:0;height:100%;flex-direction:column;align-items:center;text-align:center}
+.category-card__body{display:flex;flex:1 0 auto;width:100%;min-width:0;flex-direction:column;align-items:center;text-align:center;white-space:normal}
 .category-card__body small{
   max-width:100%;
   color:color-mix(in srgb,var(--book-gold) 85%,#fff);
@@ -612,19 +612,22 @@ body.lumos-active::after{content:'';position:fixed;inset:0;z-index:40;pointer-ev
 }
 .category-card__body strong[lang="ko"]{line-height:1.34}
 .category-card__body em{
-  display:-webkit-box;
-  max-width:100%;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  column-gap:1em;
+  width:100%;
   margin-top:auto;
   padding-top:13px;
   color:color-mix(in srgb,var(--house-paper2) 84%,#fff);
   font:400 9px/1.45 'SchoolSafetyWizard','Cormorant Garamond',serif;
   font-style:normal;
+  text-wrap:balance;
   word-break:keep-all;
+  overflow-wrap:anywhere;
   opacity:.82;
-  overflow:hidden;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:3;
 }
+.category-card__body em span{max-width:100%}
 .category-card__count{
   display:flex;
   align-items:baseline;
@@ -890,7 +893,7 @@ body.lumos-active::after{content:'';position:fixed;inset:0;z-index:40;pointer-ev
   .book-opening__spark--one{left:7%}.book-opening__spark--two{right:7%}.book-opening__spark--three{right:12%;bottom:30%}
   .journal-category-intro{padding:0 2px 5px}
   .journal-shell:not(.has-selection) .filter-group{grid-template-columns:repeat(8,122px);min-height:330px;padding:38px 23px 61px}
-  .journal-shell:not(.has-selection) .filter{height:calc(var(--book-height) - 28px)}
+  .journal-shell:not(.has-selection) .filter{min-height:calc(var(--book-height) - 28px)}
   .journal-selection-head:not([hidden]){display:block;position:relative;min-height:112px;padding:6px 2px 22px}
   .journal-selection-copy{padding-right:92px}
   .summoned-volume{position:absolute;top:20px;right:12px;scale:.78}

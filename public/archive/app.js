@@ -18,7 +18,7 @@ let contentLoaded = false;
 let calendarDate = new Date();
 const dateFormat = new Intl.DateTimeFormat('en-US', { year:'numeric', month:'long', day:'numeric' });
 const categoryLabels = { 'CTF/Wargame':'CTF / WARGAME', '블로그/기술문서':'TECH NOTES', '논문/컨퍼런스':'PAPERS / CONFERENCES' };
-const filterSlugs = { all:'all', 'CTF/Wargame':'ctf', tech:'tech', '논문/컨퍼런스':'papers', '개발':'dev', 'Bug Bounty':'bug-bounty', '공모전/자격증':'other', saved:'saved' };
+const filterSlugs = { all:'all', 'CTF/Wargame':'ctf', tech:'tech', '논문/컨퍼런스':'papers', '개발':'dev', 'Bug Bounty':'bug-bounty', '공모전/자격증':'other', saved:'saved', scrap:'scrap' };
 const categoryCatalog = [
   { filter:'all', title:'전체 기록', label:'COMPLETE ARCHIVE' },
   { filter:'CTF/Wargame', title:'CTF / Wargame', label:'CAPTURE THE FLAG' },
@@ -26,15 +26,14 @@ const categoryCatalog = [
   { filter:'논문/컨퍼런스', title:'논문 / 컨퍼런스', label:'PAPERS & TALKS' },
   { filter:'개발', title:'개발', label:'DEVELOPMENT' },
   { filter:'Bug Bounty', title:'Bug Bounty', label:'VULNERABILITY NOTES' },
-  { filter:'공모전/자격증', title:'공모전 / 자격증', label:'CHALLENGES & CERTS' },
-  { filter:'saved', title:'내 서재', label:'SAVED NOTES' }
+  { filter:'공모전/자격증', title:'공모전 / 자격증', label:'CHALLENGES & CERTS' }
 ];
 const displayTitle = post => post.title;
 const displayCategory = category => categoryLabels[category] || category;
 const mapLoader = $('#map-loader');
 let finishMapReturn = null;
 
-$('.journal-shell').insertAdjacentHTML('afterbegin', `<div class="journal-category-intro" id="journal-category-intro"><span>01 — THE ENCHANTED SHELF</span></div><div class="journal-selection-head" id="journal-selection-head" hidden><div class="journal-selection-copy"><button type="button" id="journal-category-back">← RETURN TO SHELF</button><h3 id="journal-selection-name"></h3></div><div class="summoned-volume" aria-hidden="true"><i></i><span>✦</span><i></i></div></div>`);
+$('.journal-shell').insertAdjacentHTML('afterbegin', `<div class="journal-category-intro" id="journal-category-intro"><span>01 — THE ENCHANTED SHELF</span><a href="/blog?saved=1" id="journal-bookmarks">✦ 북마크 <span data-count="saved"></span></a></div><div class="journal-selection-head" id="journal-selection-head" hidden><div class="journal-selection-copy"><button type="button" id="journal-category-back">← RETURN TO SHELF</button><h3 id="journal-selection-name"></h3></div><div class="summoned-volume" aria-hidden="true"><i></i><span>✦</span><i></i></div></div>`);
 
 if (document.documentElement.classList.contains('map-loading')) {
   $('#entrance').inert = true;
@@ -74,6 +73,7 @@ function showPanel(name, push = true) {
   $('#app-shell').hidden = false;
   $$('.panel').forEach(panel => { panel.hidden = panel.dataset.page !== page; panel.classList.remove('panel-enter'); });
   const active = $(`.panel[data-page="${page}"]`);
+  if (page === 'journal') window.scrapPress.load();
   active.querySelector('.chapter-title')?.setAttribute('data-incantation', panelSpells[page][0]);
   if (window.archiveMotionEnabled()) { void active.offsetWidth; active.classList.add('panel-enter'); }
   $$('[data-panel]').forEach(button => {
@@ -237,9 +237,14 @@ function renderPosts() {
   shell.classList.toggle('has-selection', selected);
   $('#journal-category-intro').hidden = selected;
   $('#journal-selection-head').hidden = !selected;
-  $('.journal-caption').hidden = !selected;
-  $('#post-list').hidden = !selected;
-  if (!selected) {
+  const isScrap = activeFilter === 'scrap';
+  shell.classList.toggle('is-scrap', isScrap);
+  $('#scrap-press').hidden = !isScrap;
+  $('.journal-tools').hidden = isScrap;
+  $('.journal-caption').hidden = !selected || isScrap;
+  $('#post-list').hidden = !selected || isScrap;
+  if (!selected || isScrap) {
+    if (isScrap) $('#journal-selection-name').textContent = '스크랩';
     $('#journal-topics').hidden = true;
     $('#journal-shelf-note').hidden = true;
     $('#post-list').replaceChildren();
@@ -248,7 +253,7 @@ function renderPosts() {
   }
 
   const category = categoryCatalog.find(item => item.filter === activeFilter);
-  $('#journal-selection-name').textContent = category?.title || activeFilter;
+  $('#journal-selection-name').textContent = activeFilter === 'saved' ? '북마크' : category?.title || activeFilter;
   const search = $('#post-search').value.trim().toLocaleLowerCase();
   const available = postsForFilter(activeFilter);
   renderTopics(available);
@@ -257,9 +262,9 @@ function renderPosts() {
   $('#post-list').innerHTML = list.length ? list.slice(0, visiblePosts).map((post,index) => {
     const saved = window.fieldNotes.isSaved(post.slug);
     const progress = window.fieldNotes.getProgress(post.slug);
-    return `<div class="post-item" style="--ink-order:${index % 8}"><a class="post-row" style="--ink-order:${index % 8}" href="/blog?post=${encodeURIComponent(post.number || post.slug.replace(/^tistory-/, ""))}${activeFilter === 'saved' ? '&saved=1' : ''}" aria-label="Read ${escapeHtml(displayTitle(post))}"><span class="post-index">${String(index+1).padStart(2,'0')}</span><span class="post-text"><small>${escapeHtml(displayCategory(post.category))}${post.topic ? ` / ${escapeHtml(post.topic)}` : ''} · ${escapeHtml(post.date)}${post.protected ? ' · ✦ SEALED' : ''}</small><strong lang="${/[가-힣]/.test(displayTitle(post)) ? 'ko' : 'en'}">${escapeHtml(displayTitle(post))}</strong>${progress > 0 ? `<span class="post-progress">${progress >= 95 ? 'READ' : `${progress}% READ`}</span>` : ''}</span><span class="post-arrow">↗</span></a><button class="post-save" type="button" data-save-post="${escapeHtml(post.slug)}" aria-pressed="${saved}" aria-label="${saved ? '서재에서 빼기' : '서재에 담기'}: ${escapeHtml(displayTitle(post))}" title="${saved ? '서재에서 빼기' : '서재에 담기'}">${saved ? '✦' : '✧'}</button></div>`;
-  }).join('') : `<div class="empty-posts">${activeFilter === 'saved' && !search && activeTopic === 'all' ? '아직 보관한 기록이 없습니다. 글에서 「내 서재에 담기」를 누르거나 글 옆의 별을 눌러 주세요.' : '조건에 맞는 기록이 없습니다.'}</div>`;
-  $('#post-count').textContent = activeFilter === 'saved' ? `MY SHELF · ${list.length} ${list.length === 1 ? 'NOTE' : 'NOTES'}` : `${list.length} archive notes`;
+    return `<div class="post-item" style="--ink-order:${index % 8}"><a class="post-row" style="--ink-order:${index % 8}" href="/blog?post=${encodeURIComponent(post.number || post.slug.replace(/^tistory-/, ""))}${activeFilter === 'saved' ? '&saved=1' : ''}" aria-label="Read ${escapeHtml(displayTitle(post))}"><span class="post-index">${String(index+1).padStart(2,'0')}</span><span class="post-text"><small>${escapeHtml(displayCategory(post.category))}${post.topic ? ` / ${escapeHtml(post.topic)}` : ''} · ${escapeHtml(post.date)}${post.protected ? ' · ✦ SEALED' : ''}</small><strong lang="${/[가-힣]/.test(displayTitle(post)) ? 'ko' : 'en'}">${escapeHtml(displayTitle(post))}</strong>${progress > 0 ? `<span class="post-progress">${progress >= 95 ? 'READ' : `${progress}% READ`}</span>` : ''}</span><span class="post-arrow">↗</span></a><button class="post-save" type="button" data-save-post="${escapeHtml(post.slug)}" aria-pressed="${saved}" aria-label="${saved ? '북마크 해제' : '북마크 추가'}: ${escapeHtml(displayTitle(post))}" title="${saved ? '북마크 해제' : '북마크 추가'}">${saved ? '✦' : '✧'}</button></div>`;
+  }).join('') : `<div class="empty-posts">${activeFilter === 'saved' && !search && activeTopic === 'all' ? '아직 북마크한 글이 없습니다. 글 옆의 별을 눌러 보세요.' : '조건에 맞는 기록이 없습니다.'}</div>`;
+  $('#post-count').textContent = activeFilter === 'saved' ? `BOOKMARKS · ${list.length} ${list.length === 1 ? 'NOTE' : 'NOTES'}` : `${list.length} archive notes`;
   $('#more-posts').hidden = list.length <= visiblePosts;
 }
 function renderTopics(available) {
@@ -284,11 +289,12 @@ function renderJournalDesk() {
     '공모전/자격증': content.posts.filter(post => post.category === '공모전/자격증').length,
     saved: content.posts.filter(post => window.fieldNotes.isSaved(post.slug)).length
   };
+  $('[data-count="saved"]').textContent = counts.saved;
   categoryCatalog.forEach((category,index) => {
     const button = $(`.filter[data-filter="${category.filter}"]`);
     if (!button) return;
     const topics = topicsForFilter(category.filter).slice(0, 4);
-    button.innerHTML = `<span class="category-card__index">${String(index + 1).padStart(2,'0')}</span><span class="category-card__body"><small>${escapeHtml(category.label)}</small><strong lang="${/[가-힣]/.test(category.title) ? 'ko' : 'en'}">${escapeHtml(category.title)}</strong><em>${topics.length ? topics.map(escapeHtml).join(' · ') : '아직 분류된 주제가 없습니다.'}</em></span><span class="category-card__count"><b data-count="${escapeHtml(category.filter)}">${counts[category.filter]}</b><small>NOTES</small></span><span class="category-card__arrow" aria-hidden="true">↗</span>`;
+    button.innerHTML = `<span class="category-card__index">${String(index + 1).padStart(2,'0')}</span><span class="category-card__body"><small>${escapeHtml(category.label)}</small><strong lang="${/[가-힣]/.test(category.title) ? 'ko' : 'en'}">${escapeHtml(category.title)}</strong><em>${topics.map(topic => `<span>${escapeHtml(topic)}</span>`).join(' ')}</em></span><span class="category-card__count"><b data-count="${escapeHtml(category.filter)}">${counts[category.filter]}</b><small>NOTES</small></span><span class="category-card__arrow" aria-hidden="true">↗</span>`;
   });
   const last = content.posts.find(post => post.slug === window.fieldNotes.getLast());
   const progress = last && window.fieldNotes.getProgress(last.slug);
@@ -324,7 +330,7 @@ function syncJournalFiltersFromLocation() {
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
   });
-  if (contentLoaded) renderPosts();
+  if (contentLoaded || activeFilter === 'scrap' || $('.journal-shell').classList.contains('is-scrap')) renderPosts();
 }
 function pushJournalFilters() {
   if (location.pathname !== '/blog') return;
@@ -352,6 +358,10 @@ $$('.filter').forEach(button => button.addEventListener('click', () => {
     button.classList.remove('summoning');
     activeFilter=button.dataset.filter; activeTopic='all'; visiblePosts=6; renderPosts();
     pushJournalFilters();
+    if (activeFilter === 'scrap') {
+      $('#journal-category-back').focus({preventScroll:true});
+      shell.scrollIntoView({block:'start',behavior:'instant'});
+    }
     if (window.archiveMotionEnabled()) {
       opening.classList.remove('is-opening');
       opening.classList.add('is-revealing');
@@ -377,11 +387,12 @@ $$('.filter').forEach(button => button.addEventListener('click', () => {
   }
 }));
 $('#journal-category-back').addEventListener('click', () => {
+  const previous = activeFilter === 'saved' ? $('#journal-bookmarks') : $('.filter.active');
   activeFilter=''; activeTopic='all'; visiblePosts=6; $('#post-search').value='';
   $$('.filter').forEach(item => { item.classList.remove('active'); item.setAttribute('aria-pressed','false'); });
   renderPosts();
   pushJournalFilters();
-  $('.filter')?.focus({preventScroll:true});
+  (previous || $('.filter')).focus({preventScroll:true});
 });
 $('#journal-topic-options').addEventListener('click', event => {
   const button = event.target.closest('[data-topic]');
@@ -399,7 +410,7 @@ $('#post-list').addEventListener('click', event => {
     renderJournalDesk();
     renderPosts();
     const buttons = [...$('#post-list').querySelectorAll('[data-save-post]')];
-    (buttons.find(button => button.dataset.savePost === slug) || buttons[Math.min(index, buttons.length - 1)] || $('.filter[data-filter="saved"]')).focus({preventScroll:true});
+    (buttons.find(button => button.dataset.savePost === slug) || buttons[Math.min(index, buttons.length - 1)] || $('#journal-category-back')).focus({preventScroll:true});
     return;
   }
   const link=event.target.closest('a.post-row');

@@ -46,6 +46,7 @@
     const isAdmin = role === 'admin';
     const signedIn = isAdmin || role === 'club-member';
     if (adminBar) adminBar.hidden = !isAdmin;
+    document.getElementById('scrap-add').hidden = !isAdmin;
     if (signInButton) signInButton.hidden = signedIn;
     if (writeLink) writeLink.hidden = !isAdmin;
     if (logoutButton) logoutButton.hidden = !signedIn;
@@ -138,7 +139,12 @@
         channel.postMessage('login');
         channel.close();
       }
-      location.assign('/blog');
+      if (location.pathname === '/blog' && location.hash === '#scrap') {
+        await refreshAuth();
+        document.getElementById('scrap-press').scrollIntoView({ block: 'center' });
+      } else {
+        location.assign('/blog');
+      }
     } catch (error) {
       notice.textContent = error.message || '서버에 연결할 수 없어요.';
     } finally {

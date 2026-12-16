@@ -2,10 +2,11 @@
 // 레포에 커밋되는 내용이라 저장 전에 모양을 강제로 맞춥니다.
 
 import { EVENT_COLORS, NOW_POSTS, PROJECTS, SCHEDULE_DATA, type NowPost, type Project, type ScheduleData, type ScheduleEvent, type Todo } from '@/lib/data'
+import scraps from '@/data/scraps.json'
 
 const str = (v: unknown, fallback = '') => (typeof v === 'string' ? v : fallback)
 
-export type ContentKind = 'projects' | 'now' | 'schedule'
+export type ContentKind = 'projects' | 'now' | 'schedule' | 'scraps'
 
 type Definition = {
   path: string
@@ -41,6 +42,28 @@ function sanitizeProjects(input: unknown): Project[] {
       }),
     }
   })
+}
+
+function sanitizeScraps(input: unknown) {
+  if (!Array.isArray(input)) throw new Error('스크랩 목록을 확인해 주세요.')
+  return input.map((raw, i) => {
+    const item = (raw ?? {}) as Record<string, unknown>
+    const title = str(item.title).trim()
+    const summary = str(item.summary).trim()
+    const reflection = str(item.reflection).trim()
+    const url = str(item.url).trim()
+    const date = str(item.date)
+    if (!title || title.length > 200 || summary.length > 600 || reflection.length > 1200) {
+      throw new Error(`${i + 1}번째 스크랩의 제목과 글자 수를 확인해 주세요.`)
+    }
+    if (!/^https?:\/\//i.test(url) || !URL.canParse(url) || url.length > 4096) {
+      throw new Error('http 또는 https로 시작하는 기사 링크를 입력해 주세요.')
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) {
+      throw new Error('스크랩 날짜를 확인해 주세요.')
+    }
+    return { title, url, summary, reflection, date }
+  }).sort((a, b) => b.date.localeCompare(a.date))
 }
 
 function sanitizeNow(input: unknown): NowPost[] {
@@ -109,6 +132,7 @@ function sanitizeSchedule(input: unknown): ScheduleData {
 }
 
 export const CONTENT: Record<ContentKind, Definition> = {
+  scraps:   { path: 'data/scraps.json',   fallback: sanitizeScraps(scraps), sanitize: sanitizeScraps, label: 'scraps' },
   projects: { path: 'data/projects.json', fallback: PROJECTS, sanitize: sanitizeProjects, label: 'projects' },
   now:      { path: 'data/now.json',      fallback: NOW_POSTS, sanitize: sanitizeNow,      label: 'now' },
   schedule: { path: 'data/schedule.json', fallback: SCHEDULE_DATA, sanitize: sanitizeSchedule, label: 'schedule' },
