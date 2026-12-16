@@ -17,11 +17,10 @@
   let saving = false;
 
   function article(item) {
-    const source = new URL(item.url).hostname.replace(/^www\./, '');
     const link = `href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"`;
     return `<article class="press-article">
       <div class="press-story">
-        <div class="press-meta"><span>${escapeHtml(source)}</span><time datetime="${item.date}">${item.date.replaceAll('-', '. ')}</time></div>
+        <time class="press-meta" datetime="${item.date}">${item.date.replaceAll('-', '. ')}</time>
         <h4><a ${link}>${escapeHtml(item.title)}</a></h4>
         ${item.summary ? `<p>${escapeHtml(item.summary)}</p>` : ''}
         <a class="press-source" ${link}>원문 읽기 ↗</a>

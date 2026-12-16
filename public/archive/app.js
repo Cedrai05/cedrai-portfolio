@@ -67,13 +67,31 @@ function topicsForFilter(filter) {
   const fromPosts = [...new Set(posts.map(post => post.topic).filter(Boolean))];
   return [...configured.filter(topic => fromPosts.includes(topic)), ...fromPosts.filter(topic => !configured.includes(topic))];
 }
+function scrollToPanelStart() {
+  const paper = $('#journal:not([hidden]) .journal-shell.is-scrap');
+  if (paper) paper.scrollIntoView({block:'start', behavior:'instant'});
+  else window.scrollTo({top:0, behavior:'instant'});
+}
+function alignScrapAfterLoad() {
+  // The resume card and the articles load independently. Don't pull readers back up.
+  const paper = $('#journal:not([hidden]) .journal-shell.is-scrap');
+  if (paper && paper.getBoundingClientRect().top > 0) scrollToPanelStart();
+}
 function showPanel(name, push = true) {
   const page = pages.has(name) ? name : 'home';
+  if (push) {
+    // A chapter link opens its root. Only explicit URLs and history restore a book.
+    history.pushState({page}, '', pagePaths[page]);
+    if (page === 'journal') {
+      $('#post-search').value = '';
+      syncJournalFiltersFromLocation();
+    }
+  }
   $('#entrance').hidden = true;
   $('#app-shell').hidden = false;
   $$('.panel').forEach(panel => { panel.hidden = panel.dataset.page !== page; panel.classList.remove('panel-enter'); });
   const active = $(`.panel[data-page="${page}"]`);
-  if (page === 'journal') window.scrapPress.load();
+  if (page === 'journal') window.scrapPress.load().then(alignScrapAfterLoad);
   active.querySelector('.chapter-title')?.setAttribute('data-incantation', panelSpells[page][0]);
   if (window.archiveMotionEnabled()) { void active.offsetWidth; active.classList.add('panel-enter'); }
   $$('[data-panel]').forEach(button => {
@@ -82,8 +100,7 @@ function showPanel(name, push = true) {
     if (button.closest('nav')) button.setAttribute('aria-current', selected ? 'page' : 'false');
   });
   window.closeSpellbook?.();
-  if (push) history.pushState({page}, '', page === 'journal' ? journalUrl() : pagePaths[page]);
-  window.scrollTo({top:0,behavior:'instant'});
+  scrollToPanelStart();
 }
 function walkHome(push = true) {
   if (finishMapReturn) return;
@@ -217,7 +234,9 @@ window.addEventListener('popstate', () => {
   window.magicCurtain(spell, caption, () => showPanel(page, false), false, page);
 });
 window.addEventListener('hashchange', () => {
-  if (location.pathname === '/blog') syncJournalFiltersFromLocation();
+  if (location.pathname !== '/blog') return;
+  syncJournalFiltersFromLocation();
+  if (activeFilter === 'scrap') scrollToPanelStart();
 });
 const initialPage = pageFromLocation();
 if (location.pathname === '/' && location.hash && pages.has(location.hash.slice(1))) {
@@ -225,10 +244,12 @@ if (location.pathname === '/' && location.hash && pages.has(location.hash.slice(
 }
 let wasEntered = false;
 try { wasEntered = sessionStorage.getItem('cedrai-entered') === '1'; } catch {}
+syncJournalFiltersFromLocation();
 if (location.pathname !== '/' || location.hash || wasEntered) {
   showPanel(initialPage, false);
-  requestAnimationFrame(() => window.scrollTo({top:0,behavior:'instant'}));
-  window.addEventListener('load', () => window.setTimeout(() => window.scrollTo({top:0,behavior:'instant'}), 0), {once:true});
+  requestAnimationFrame(scrollToPanelStart);
+  window.addEventListener('load', () => window.setTimeout(scrollToPanelStart, 0), {once:true});
+  if (activeFilter === 'scrap') document.fonts.ready.then(alignScrapAfterLoad);
 }
 
 function renderPosts() {
@@ -338,7 +359,6 @@ function pushJournalFilters() {
   if (`${location.pathname}${location.search}${location.hash}` !== url) history.pushState({page:'journal'}, '', url);
 }
 $('#post-search').addEventListener('input', () => { visiblePosts=6; renderPosts(); });
-syncJournalFiltersFromLocation();
 $$('.filter').forEach(button => button.addEventListener('click', () => {
   const shell = $('.journal-shell');
   const opening = $('#book-opening');
@@ -360,7 +380,7 @@ $$('.filter').forEach(button => button.addEventListener('click', () => {
     pushJournalFilters();
     if (activeFilter === 'scrap') {
       $('#journal-category-back').focus({preventScroll:true});
-      shell.scrollIntoView({block:'start',behavior:'instant'});
+      scrollToPanelStart();
     }
     if (window.archiveMotionEnabled()) {
       opening.classList.remove('is-opening');
@@ -468,6 +488,7 @@ async function loadContent() {
     contentLoaded = true;
     $('#journal-storage-notice').hidden = !content.storageUnavailable;
     renderJournalDesk(); renderPosts(); renderCalendar(); renderNowHistory(); renderProjects();
+    alignScrapAfterLoad();
   } catch {
     $('#post-list').innerHTML='<div class="empty-posts">기록을 불러오지 못했습니다.</div>';
     $('#calendar-detail').textContent='달력을 불러오지 못했습니다.';

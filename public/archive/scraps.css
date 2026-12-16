@@ -30,7 +30,7 @@
   --press-type: 'Cormorant Garamond', Georgia, serif;
   --press-korean: 'SchoolSafetyWizard', 'Batang', serif;
   container-type: inline-size;
-  scroll-margin-top: 90px;
+  scroll-margin-top: 24px;
   padding: clamp(18px, 3vw, 44px);
   color: var(--press-ink);
   background: linear-gradient(color-mix(in srgb, var(--house-paper) 48%, transparent), transparent),
@@ -99,9 +99,7 @@
 .press-article:nth-child(even):not(:last-child) { border-right: 1px solid; padding-right: 3cqi; }
 .press-article:nth-child(odd):not(:first-child) { padding-left: 3cqi; }
 .press-article:nth-child(even):last-child { grid-column: 1 / -1; }
-.press-meta { display: flex; align-items: baseline; gap: 12px; font: 600 16px var(--press-type); letter-spacing: .06em; }
-.press-meta span { text-transform: uppercase; }
-.press-meta time { white-space: nowrap; margin-left: auto; }
+.press-meta { display: block; text-align: right; font: 600 16px var(--press-type); letter-spacing: .06em; }
 .press-article h4, .press-empty h4 { margin: 14px 0; font: 400 clamp(26px, 2.6cqi, 40px)/1.28 var(--press-korean); text-wrap: balance; }
 .press-article:first-child h4 { font-size: clamp(32px, 4cqi, 58px); }
 .press-article p { margin: 12px 0; white-space: pre-wrap; }
