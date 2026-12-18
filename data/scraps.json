@@ -1,5 +1,12 @@
 [
   {
+    "title": "Mercor 보안 사고",
+    "url": "https://x.com/brendanfoody/status/2133639566049583109?a=g8HrXjkJjhezOnrg7tQ&s=46",
+    "summary": "AI 학습 데이터를 공급하는 Mercor는 보안 사고 이후 점검을 위해 일부 고객 프로젝트를 잠시 멈췄다고 밝혔도, 실제로 데이터가 외부로 유출됐는지는 밝히지 않았다.",
+    "reflection": "24시간 안에 사고를 차단했다는데도 일부 프로젝트는 바로 재개하지 못했다. 침입을 막는 것과 고객의 판단은 별개인 것 같다.",
+    "date": "2026-12-18"
+  },
+  {
     "title": "Redis 공급망 공격으로 고객 백업 유출",
     "url": "https://x.com/TheHackersNews/status/2133278056085377447",
     "summary": "Redis는 GitHub 개발 환경을 노린 공급망 공격으로 고객 데이터베이스 26개의 백업 데이터 8.4MB가 유출됐다고 밝혔다.",
