@@ -337,7 +337,7 @@ footer { padding: 1.3rem clamp(1rem, 5vw, 5rem) !important; background: transpar
 }
 html[data-house='gryffindor'] { --bg:#1a0b11;--bg2:#2e111c;--bg3:#4b1826;--acc:#e4be75;--acc2:#dfaa5d;--acc3:#f9d780;--tx:#f5e9df;--tx2:#d4b7ad;--txw:#fff2e6;--bd:rgba(228,190,117,.28) }
 html[data-house='ravenclaw'] { --bg:#091624;--bg2:#102b48;--bg3:#193d63;--acc:#d7ad78;--acc2:#b88e62;--acc3:#e8c99e;--tx:#e8edf3;--tx2:#b8cadc;--txw:#f0f5fa;--bd:rgba(215,173,120,.28) }
-html[data-house='hufflepuff'] { --bg:#20190e;--bg2:#332713;--bg3:#4b391b;--acc:#e8c877;--acc2:#d1ae5f;--acc3:#f4dfa1;--tx:#f4ecdc;--tx2:#d7c8a6;--txw:#fff6e5;--bd:rgba(232,200,119,.28) }
+html[data-house='hufflepuff'] { --bg:#0b0c0d;--bg2:#171819;--bg3:#252729;--acc:#ffd64a;--acc2:#efc32e;--acc3:#ffe88e;--tx:#f5f3e9;--tx2:#cbc8ba;--txw:#fffdf2;--bd:rgba(255,214,74,.32) }
 html[data-theme='light'] { --bg:#efe8d3;--bg2:#f7f0df;--bg3:#e6dcc4;--acc:#355a3c;--acc2:#557c59;--acc3:#476c51;--tx:#2b402e;--tx2:#607264;--txw:#203c29;--bd:rgba(40,75,48,.25) }
 body { font-family:var(--font-sans); }
 body::before { background:radial-gradient(ellipse at 90% 5%, color-mix(in srgb,var(--bg3),transparent 50%), transparent 50%); }
@@ -431,7 +431,7 @@ html[data-house='ravenclaw'] .archive-route-content .competition-page__note :is(
 .archive-route-content { --chapter-paper: #efe8d3; --chapter-paper2: #dce2ce; --chapter-ink: #25442c; --chapter-rule: #b7c5a4; }
 html[data-house='ravenclaw'] .archive-route-content { --chapter-paper: #f5efdf; --chapter-paper2: #dce4e9; --chapter-ink: #263f58; --chapter-rule: #a9b9c5; }
 html[data-house='gryffindor'] .archive-route-content { --chapter-paper: #f5e7cd; --chapter-paper2: #ead7ba; --chapter-ink: #54212a; --chapter-rule: #d7af6b; }
-html[data-house='hufflepuff'] .archive-route-content { --chapter-paper: #f5ebd0; --chapter-paper2: #e8d9a9; --chapter-ink: #514019; --chapter-rule: #c9b169; }
+html[data-house='hufflepuff'] .archive-route-content { --chapter-paper: #fff8e1; --chapter-paper2: #f4ebcb; --chapter-ink: #242424; --chapter-rule: #dfbf4b; }
 .archive-route-content #contact.contact-chapter { padding-top: 0 !important; }
 .contact-chapter__cards { display: block; max-width: 1040px; border-top: 1px solid color-mix(in srgb,var(--acc) 46%,transparent); }
 .contact-chapter__cards a { display: grid; grid-template-columns: 175px minmax(0,1fr) minmax(150px,240px) 28px; gap: 20px; align-items: center; min-height: 114px; min-width: 0; padding: 20px 9px; border-bottom: 1px solid color-mix(in srgb,var(--acc) 34%,transparent); color: var(--txw); text-decoration: none; transition: padding-left .2s,background .2s; }

@@ -48,20 +48,20 @@ html[data-house="ravenclaw"] {
   --arcane-gold: #c9a57a;
 }
 html[data-house="hufflepuff"] {
-  --house-bg: #1c1a14;
-  --house-deep: #11100d;
-  --house-mid: #3e3420;
-  --house-mid2: #62522b;
-  --house-accent: #efcb65;
-  --house-accent-strong: #e5bb4c;
-  --house-text: #f2e9d2;
-  --house-muted: #d2c4a0;
-  --house-paper: #f5edd4;
-  --house-paper2: #e9ddb5;
-  --house-ink: #3e3524;
-  --house-spark: #ffe28c;
-  --house-border: #d2b459;
-  --arcane-gold: #e8ca6b;
+  --house-bg: #0b0c0d;
+  --house-deep: #070809;
+  --house-mid: #1c1e20;
+  --house-mid2: #303235;
+  --house-accent: #ffd64a;
+  --house-accent-strong: #f2c727;
+  --house-text: #f7f4e9;
+  --house-muted: #cecabd;
+  --house-paper: #fff8e1;
+  --house-paper2: #f4ebcb;
+  --house-ink: #242424;
+  --house-spark: #ffe46b;
+  --house-border: #dfbf4b;
+  --arcane-gold: #f4cf42;
 }
 
 /* A visible, keyboard friendly house seal on entrance, chapters, and notes. */
@@ -73,7 +73,7 @@ html[data-house="hufflepuff"] {
 .house-picker__chevron{font-size:16px;letter-spacing:0;line-height:1;transition:transform .2s}.house-picker__toggle[aria-expanded="true"] .house-picker__chevron{transform:rotate(180deg)}
 .house-picker__menu{position:absolute;top:calc(100% + 9px);right:0;width:min(318px,calc(100vw - 30px));max-height:min(570px,calc(100dvh - 80px));overflow:auto;padding:17px;color:#2f3129;background:linear-gradient(145deg,#f5edd8,#e4dfcb);border:1px solid #b3a789;box-shadow:0 18px 45px #000a,inset 0 0 0 5px #efe7d3,inset 0 0 0 6px #b2a9909c;animation:ink-reveal .24s ease both}
 .house-picker__heading{padding:3px 5px 12px;border-bottom:1px solid #a4a48b;margin-bottom:8px}.house-picker__heading span{display:block;font:600 18px 'Cormorant Garamond',Georgia,serif;letter-spacing:.15em}.house-picker__heading small{display:block;margin-top:4px;color:#666858;font:400 12px 'SchoolSafetyWizard',serif;letter-spacing:0}
-.house-picker__choices{display:grid;gap:5px}.house-picker__choices button{--choice-dark:#153523;--choice-light:#b8ceb6;display:flex;align-items:center;gap:12px;min-height:60px;width:100%;padding:8px 9px;text-align:left;color:#36372a;background:#eee9d8;border:1px solid transparent;transition:background .18s,transform .18s,border-color .18s}.house-picker__choices button:hover,.house-picker__choices button:focus-visible{background:#fff8e8;transform:translateX(3px);border-color:var(--choice-dark)}.house-picker__choices button[aria-pressed="true"]{background:#f9f2df;border-color:var(--choice-dark)}.house-picker__choices button[data-house-choice="gryffindor"]{--choice-dark:#7c2434;--choice-light:#dfb96b}.house-picker__choices button[data-house-choice="ravenclaw"]{--choice-dark:#234d72;--choice-light:#be9a72}.house-picker__choices button[data-house-choice="hufflepuff"]{--choice-dark:#3d3521;--choice-light:#e7bf4f}
+.house-picker__choices{display:grid;gap:5px}.house-picker__choices button{--choice-dark:#153523;--choice-light:#b8ceb6;display:flex;align-items:center;gap:12px;min-height:60px;width:100%;padding:8px 9px;text-align:left;color:#36372a;background:#eee9d8;border:1px solid transparent;transition:background .18s,transform .18s,border-color .18s}.house-picker__choices button:hover,.house-picker__choices button:focus-visible{background:#fff8e8;transform:translateX(3px);border-color:var(--choice-dark)}.house-picker__choices button[aria-pressed="true"]{background:#f9f2df;border-color:var(--choice-dark)}.house-picker__choices button[data-house-choice="gryffindor"]{--choice-dark:#7c2434;--choice-light:#dfb96b}.house-picker__choices button[data-house-choice="ravenclaw"]{--choice-dark:#234d72;--choice-light:#be9a72}.house-picker__choices button[data-house-choice="hufflepuff"]{--choice-dark:#171819;--choice-light:#ffd64a}
 .house-picker__choice-mark{display:grid;place-items:center;flex:0 0 39px;width:39px;height:43px;color:var(--choice-light);background:var(--choice-dark);clip-path:polygon(50% 0,95% 13%,95% 62%,50% 100%,5% 62%,5% 13%);font:600 24px 'Cormorant Garamond',serif}.house-picker__choices strong{display:block;font:600 18px 'Cormorant Garamond',serif;letter-spacing:.1em}.house-picker__choices small{display:block;color:#666858;font:400 12px 'SchoolSafetyWizard',serif;letter-spacing:0}.house-picker__choices i{margin-left:auto;color:var(--choice-dark);font:20px 'Cormorant Garamond',serif;opacity:0}.house-picker__choices button[aria-pressed="true"] i{opacity:1}
 .entrance-top .house-picker__toggle{min-height:34px;font-size:11px;background:color-mix(in srgb,var(--house-deep) 84%,transparent)}.entrance-top .house-picker__mark{width:24px;height:24px;flex-basis:24px;font-size:17px}
 
@@ -302,7 +302,7 @@ html:not([data-house="slytherin"]) .spellbook__toggle span{color:var(--house-acc
 .sorting-reveal.is-visible{opacity:1;pointer-events:auto}.sorting-reveal.is-leaving{opacity:0}
 .sorting-reveal[data-sorting-house="gryffindor"]{--sorting-accent:#e8bd73;--sorting-core:#55202a}
 .sorting-reveal[data-sorting-house="ravenclaw"]{--sorting-accent:#d0ad83;--sorting-core:#173e62}
-.sorting-reveal[data-sorting-house="hufflepuff"]{--sorting-accent:#f3d173;--sorting-core:#55482a}
+.sorting-reveal[data-sorting-house="hufflepuff"]{--sorting-accent:#ffd64a;--sorting-core:#171819}
 .sorting-reveal__aura{position:absolute;inset:-35%;background:radial-gradient(circle at 50% 47%,color-mix(in srgb,var(--sorting-accent) 18%,transparent),transparent 28%),repeating-conic-gradient(from -9deg at 50% 50%,color-mix(in srgb,var(--sorting-accent) 7%,transparent) 0deg 1deg,transparent 1deg 21deg);opacity:.7;animation:sorting-aura 12s linear infinite;pointer-events:none}
 .sorting-reveal__aura:before,.sorting-reveal__aura:after{content:'';position:absolute;left:50%;top:50%;width:min(520px,85vw);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--sorting-accent) 22%,transparent);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 30px color-mix(in srgb,var(--sorting-accent) 4%,transparent),0 0 0 31px color-mix(in srgb,var(--sorting-accent) 13%,transparent)}
 .sorting-reveal__aura:after{width:min(720px,110vw);border-style:dashed;opacity:.4}

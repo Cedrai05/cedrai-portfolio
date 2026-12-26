@@ -402,7 +402,7 @@ html[data-house='ravenclaw'] .archive-route-content .blog-page--article{--folio-
 html[data-house='gryffindor'] .archive-route-content .blog-page--writer,
 html[data-house='gryffindor'] .archive-route-content .blog-page--article{--folio-ink:#4b3030;--folio-muted:#7c605d;--folio-line:#bea9a1}
 html[data-house='hufflepuff'] .archive-route-content .blog-page--writer,
-html[data-house='hufflepuff'] .archive-route-content .blog-page--article{--folio-ink:#4c3e27;--folio-muted:#7b6e50;--folio-line:#bdba9d}
+html[data-house='hufflepuff'] .archive-route-content .blog-page--article{--folio-ink:#242424;--folio-muted:#5e5b50;--folio-line:#d5bd65}
 
 .archive-route-content .blog-page--writer .blog-editor,
 .archive-route-content .blog-page--article .article-view{width:100%;max-width:1180px;margin:0 auto;padding:28px 5% 90px}
@@ -726,6 +726,8 @@ html[data-house='hufflepuff'] .archive-route-content .blog-page--article{--folio
 .article-toc a[aria-current=location]>span{color:var(--acc)}
 .article-toc p{margin:4px 0!important;color:var(--tx2);font:italic 13px/1.55 'Cormorant Garamond','SchoolSafetyWizard',serif}
 .article-toc-rail__footer{padding:10px 0;border-top:1px solid var(--bd);color:var(--tx2);font:600 7px 'Cormorant Garamond',Georgia,serif;letter-spacing:.17em}.article-toc-rail__footer span{color:var(--acc)}
+.article-toc-rail{max-height:calc(100dvh - 48px);overflow:hidden}
+.article-toc-index>.article-toc{max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
 
 /* Medium screens open either index as a centered parchment book. */
 .article-mobile-tools{display:none}
