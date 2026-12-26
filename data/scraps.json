@@ -1,5 +1,12 @@
 [
   {
+    "title": "Eclipse Adoptium의 Java 배포 인프라 보안 사고",
+    "url": "https://x.com/adoptium/status/2136389083517567181",
+    "summary": "Java 배포 인프라의 보안 사고로 일시 중단했던 Adoptium API가 복구됐고 현재까지 Temurin 배포 파일이 변조됐다는 증거는 발견되지 않았다.",
+    "reflection": "파일 자체가 멀쩡하더라도 다운로드 주소가 바뀌면 전혀 다른 파일을 받게 될 수 있다는 점이 인상적이었다.",
+    "date": "2026-12-26"
+  },
+  {
     "title": "WalletConnect 내부 시스템 침해로 사용자·개발자 정보 유출",
     "url": "https://x.com/WalletConnect/status/2136175101548884334",
     "summary": "WalletConnect의 내부 시스템이 침해돼 일부 결제 이용자의 개인정보와 개발자 연락처, 프로젝트 ID가 노출됐다. 현재까지 지갑 연결이나 거래가 침해된 증거는 없다고 밝혔다.",
