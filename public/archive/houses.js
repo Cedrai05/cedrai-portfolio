@@ -3,7 +3,7 @@
     slytherin: { name: 'SLYTHERIN', mark: 'S', trait: '야망과 지혜', place: 'UNDER THE LAKE', browserColor: '#081b15', call: 'Your ambition knows no bounds...' },
     gryffindor: { name: 'GRYFFINDOR', mark: 'G', trait: '용기와 결단', place: 'IN THE TOWER', browserColor: '#2b0d14', call: 'A brave heart, I see...' },
     ravenclaw: { name: 'RAVENCLAW', mark: 'R', trait: '지혜와 탐구', place: 'ABOVE THE CLOUDS', browserColor: '#0b1b30', call: 'Such a curious mind...' },
-    hufflepuff: { name: 'HUFFLEPUFF', mark: 'H', trait: '성실과 의리', place: 'BY THE HEARTH', browserColor: '#201c12', call: 'Loyal and true of heart...' }
+    hufflepuff: { name: 'HUFFLEPUFF', mark: 'H', trait: '성실과 의리', place: 'BY THE HEARTH', browserColor: '#0b0c0d', call: 'Loyal and true of heart...' }
   };
   const pickerOrder = ['slytherin', 'gryffindor', 'ravenclaw', 'hufflepuff'];
   const commonShield = '<path d="M50 5 89 17v46c0 27-18 47-39 61C29 110 11 90 11 63V17Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M50 12 82 22v40c0 22-13 39-32 52-19-13-32-30-32-52V22Z" fill="none" stroke="currentColor" stroke-opacity=".48"/>';
