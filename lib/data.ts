@@ -48,7 +48,7 @@ export type NowPost = {
 
 export const EVENT_COLORS = ['#b7aefe', '#00f5d4', '#ffd166', '#ff6b6b', '#22c55e', '#a855f7']
 
-/** 배포 시점에 번들된 프로젝트 목록. 관리자가 저장하면 GitHub에 커밋되고 재배포되면서 갱신됩니다. */
+/** 배포 시점에 번들된 프로젝트 초기값. 최신 목록은 GitHub 데이터 브랜치에서 읽습니다. */
 export const PROJECTS: Project[] = projectsJson as Project[]
 
 export const SCHEDULE_DATA: ScheduleData = scheduleJson as ScheduleData
@@ -62,5 +62,5 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = SCHEDULE_DATA.events
 // { id: 't1', date: '2026-08-14', content: '워게임 문제 복습', done: false },
 export const TODOS: Todo[] = SCHEDULE_DATA.todos
 
-/** 배포 시점에 번들된 NOW 기록. 관리자가 저장하면 GitHub에 커밋되고 재배포되면서 갱신됩니다. */
+/** 배포 시점에 번들된 NOW 초기값. 최신 기록은 GitHub 데이터 브랜치에서 읽습니다. */
 export const NOW_POSTS: NowPost[] = nowJson as NowPost[]

@@ -8,8 +8,8 @@ export type Notice = { kind: 'ok' | 'err'; text: string; href?: string }
 
 /**
  * 관리자 편집이 가능한 목록을 다룹니다.
- * 평소에는 배포에 번들된 initial을 그대로 보여주고, 로그인하면 GitHub의
- * 최신 내용으로 교체합니다(재배포 전에 저장한 내용까지 반영되도록).
+ * 배포에 번들된 initial을 먼저 보여주고, GitHub 데이터 브랜치의
+ * 최신 내용으로 교체합니다.
  */
 export function useEditable<T>(kind: ContentKind, initial: T) {
   const { isAdmin } = useAuth()
@@ -54,7 +54,7 @@ export function useEditable<T>(kind: ContentKind, initial: T) {
       if (!res.ok) { setNotice({ kind: 'err', text: data.error ?? '저장 실패' }); return false }
       setItems(data.items as T)
       setSha(data.sha)
-      setNotice({ kind: 'ok', text: 'GitHub에 커밋했어요. 재배포되면 사이트에 반영됩니다.', href: data.commit })
+      setNotice({ kind: 'ok', text: 'GitHub에 저장했고 사이트에 바로 반영했습니다.', href: data.commit })
       return true
     } catch {
       setNotice({ kind: 'err', text: '서버에 연결할 수 없어요.' })
