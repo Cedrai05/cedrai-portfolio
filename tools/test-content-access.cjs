@@ -21,15 +21,18 @@ async function github(request, response) {
   if (!url.pathname.startsWith(prefix)) return json(response, 404, {})
   const key = decodeURIComponent(url.pathname.slice(prefix.length))
   const previous = files.get(key)
-  if (request.method === 'GET') return previous
+  if (request.method === 'GET') {
+    assert.equal(url.searchParams.get('ref'), 'content-data')
+    return previous
     ? json(response, 200, { sha: previous.sha, content: previous.data.toString('base64') })
     : json(response, 404, { message: 'Not Found' })
+  }
   if (request.method !== 'PUT') return json(response, 405, {})
   writes++
   const chunks = []
   for await (const chunk of request) chunks.push(chunk)
   const body = JSON.parse(Buffer.concat(chunks).toString())
-  assert.equal(body.branch, 'main')
+  assert.equal(body.branch, 'content-data')
   if (previous && body.sha !== previous.sha) return json(response, 409, { message: 'Conflict' })
   const data = Buffer.from(body.content, 'base64')
   const sha = crypto.createHash('sha1').update(data).digest('hex')
@@ -64,7 +67,7 @@ async function login(id, password) {
 }
 async function start(overrides = {}) {
   server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', '8924'], {
-    env: { ...process.env, ADMIN_ID: 'local-admin', ADMIN_PASSWORD: 'local-admin-password', CLUB_ID: 'local-member', CLUB_PASSWORD: 'local-member-password', ADMIN_SESSION_SECRET: secret, GITHUB_TOKEN: 'mock-token', GITHUB_REPO: 'test/content-access', GITHUB_BRANCH: 'main', GITHUB_API_BASE: api, BLOB_READ_WRITE_TOKEN: '', BLOB_STORE_ID: '', VERCEL: '', ...overrides },
+    env: { ...process.env, ADMIN_ID: 'local-admin', ADMIN_PASSWORD: 'local-admin-password', CLUB_ID: 'local-member', CLUB_PASSWORD: 'local-member-password', ADMIN_SESSION_SECRET: secret, GITHUB_TOKEN: 'mock-token', GITHUB_REPO: 'test/content-access', GITHUB_BRANCH: 'main', GITHUB_DATA_BRANCH: 'content-data', GITHUB_API_BASE: api, BLOB_READ_WRITE_TOKEN: '', BLOB_STORE_ID: '', VERCEL: '', ...overrides },
     stdio: 'ignore',
   })
   for (let attempt = 0; attempt < 100; attempt++) {
@@ -80,6 +83,7 @@ async function stop() {
   await new Promise(resolve => { current.once('exit', resolve); current.kill('SIGTERM') })
 }
 const inputs = {
+  scraps: [{ title: 'Test link', url: 'https://example.com/article', summary: 'Summary', reflection: 'Reflection', date: '2026-11-17' }],
   projects: [{ id: 'project-test', title: 'Admin project', progress: 150, description: 'test', tags: ['test'], timeline: [] }],
   now: [{ id: 'now-test', content: 'Admin NOW', created_at: '2026-11-17T00:00:00.000Z' }],
   schedule: { events: [{ id: 'event-test', title: 'Admin event', date: '2026-11-17' }], todos: [{ id: 'todo-test', content: 'Admin todo', date: '2026-11-17', done: true }] },

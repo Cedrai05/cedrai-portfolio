@@ -81,13 +81,15 @@ cedrai-portfolio/
 
 이 사이트에서 새로 발행한 글은 관리자에게만 글 화면의 **글 수정** 링크가 표시됩니다. 기존 제목·본문·분류·공개 설정을 불러와 수정할 수 있으며, 저장 후에도 글 주소·번호·작성일은 유지됩니다. 다른 화면에서 먼저 변경한 글은 덮어쓰지 않도록 저장을 막습니다. 티스토리에서 가져온 글은 수정 대상이 아닙니다.
 
-새로 작성하는 글과 첨부파일은 GitHub의 `data/native-blog/`에 **AES-256-GCM으로 암호화해** 저장합니다. 공개 저장소에서 원문을 읽을 수 없으며, 서버가 로그인 여부를 확인한 후 복호화해 전달합니다. 암호화 키는 `ADMIN_SESSION_SECRET`에서 파생하므로 이 값을 변경하기 전에 저장된 글을 새 키로 옮겨야 합니다. GitHub 저장 시 첨부파일은 요청 크기 때문에 파일당 4MB까지 업로드할 수 있습니다. 기존 공개글은 `public/blog-content/`의 정적 파일로 계속 제공합니다. GitHub 설정이 없는 개발 환경에서는 `.private_uploads/native-blog/`를 사용합니다.
+새로 작성하는 글과 첨부파일은 GitHub `content-data` 브랜치의 `data/native-blog/`에 **AES-256-GCM으로 암호화해** 저장합니다. 공개 저장소에서 원문을 읽을 수 없으며, 서버가 로그인 여부를 확인한 후 복호화해 전달합니다. 암호화 키는 `ADMIN_SESSION_SECRET`에서 파생하므로 이 값을 변경하기 전에 저장된 글을 새 키로 옮겨야 합니다. GitHub 저장 시 첨부파일은 요청 크기 때문에 파일당 4MB까지 업로드할 수 있습니다. 기존 공개글은 `public/blog-content/`의 정적 파일로 계속 제공합니다. GitHub 설정이 없는 개발 환경에서는 `.private_uploads/native-blog/`를 사용합니다.
 
 2026-11-08 이전에 작성한 글 124~130번의 원본은 기존 Vercel 비공개 Blob에 남겨 두었습니다. Blob이 차단된 동안 해당 글은 읽을 수 없지만 기존 정적 글과 새 GitHub 글은 계속 제공합니다. Blob 접근이 복구되면 관리자 계정으로 `POST /api/native-blog/migrate`에 `{ "number": 124 }`부터 130까지 각각 요청해 암호화된 GitHub 저장소로 옮깁니다. 원본을 확인하고 첨부파일의 해시를 검증한 후 복사하며 Blob 원본은 삭제하지 않습니다. 미처 옮기지 못한 글은 Blob을 읽는 기존 경로를 유지합니다.
 
 `/admin/blog-import`는 기존 이관 도구이며 새 글 작성은 `/blog/write`를 사용합니다.
 
-검증: `npm run build`, `node tools/test-native-blog.cjs`, `node tools/test-github-blog-store.cjs`, `npm run test:dependency-security`, `npm audit`.
+`content-data`는 블로그·이미지·스크랩·프로젝트·NOW·일정의 실시간 저장 브랜치입니다. `main`은 사이트 코드 배포에 사용합니다. `vercel.json`에서 `content-data`와 `file-share-data`의 자동 배포를 막습니다. 매주 월요일 03:00 UTC에 GitHub Actions가 `content-data`의 현재 커밋을 `content-backup-YYYY-MM-DD` 태그로 기록합니다. 백업 태그는 같은 GitHub 저장소에 보관됩니다.
+
+검증: `npm run build`, `node tools/test-native-blog.cjs`, `node tools/test-github-blog-store.cjs`, `npm run test:content-access`, `npm run test:dependency-security`, `npm audit`.
 
 프로젝트·일정·NOW 저장 API는 서명된 로그인 계정이 현재 `ADMIN_ID`와 일치할 때만 저장을 허용합니다. 회원·비로그인·유효하지 않은 세션은 HTTP 401로 거부하며 공개 조회는 계속 제공합니다. 빌드 후 `npm run test:content-access`로 세 콘텐츠의 권한, 저장·조회, 입력 검증과 수정 충돌을 가짜 GitHub API에서 검증할 수 있습니다.
 
@@ -147,7 +149,7 @@ ADMIN_SESSION_SECRET=$(node -e "console.log(require('crypto').randomBytes(32).to
 ## 프로젝트 편집 (관리자)
 
 로그인하면 `/projects`에 `+ ADD` / `EDIT` / `✕` 버튼이 생깁니다. 저장하면 서버가
-GitHub API로 `data/projects.json`을 커밋하고, Vercel이 자동 재배포하면서 반영됩니다.
+GitHub API로 `content-data` 브랜치의 `data/projects.json`을 커밋하면 API가 새 데이터를 읽어 반영합니다. 데이터 저장은 Vercel 배포를 만들지 않습니다.
 
 동작하려면 GitHub 토큰이 필요해요:
 

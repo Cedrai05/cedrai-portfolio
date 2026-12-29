@@ -26,6 +26,7 @@ async function mockGithub(req,res){
   if(!url.pathname.startsWith(prefix))return json(res,404,{message:'Not Found'})
   const key=decodeURIComponent(url.pathname.slice(prefix.length))
   if(req.method==='GET'){
+    assert.equal(url.searchParams.get('ref'),'content-data')
     const file=files.get(key)
     if(file)return json(res,200,{type:'file',name:key.split('/').at(-1),size:file.data.length,sha:file.sha,content:file.data.length>1024*1024?'':file.data.toString('base64'),encoding:file.data.length>1024*1024?'none':'base64'})
     const directory=key.replace(/\/$/,'')+'/'
@@ -36,6 +37,7 @@ async function mockGithub(req,res){
   if(req.method==='PUT'){
     const chunks=[];for await(const chunk of req)chunks.push(chunk)
     const body=JSON.parse(Buffer.concat(chunks).toString('utf8'))
+    assert.equal(body.branch,'content-data')
     const previous=files.get(key)
     if((previous&&body.sha!==previous.sha)||(!previous&&body.sha))return json(res,409,{message:'Conflict'})
     const data=Buffer.from(body.content,'base64'),sha=crypto.createHash('sha1').update(data).digest('hex')
@@ -61,7 +63,7 @@ async function main(){
   mock=http.createServer((req,res)=>{mockGithub(req,res).catch(error=>json(res,500,{error:error.message}))})
   await new Promise(resolve=>mock.listen(8914,'127.0.0.1',resolve))
   server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','8915'],{
-    env:{...process.env,ADMIN_ID:'storage-test-admin',ADMIN_PASSWORD:'storage-test-password',ADMIN_SESSION_SECRET:testSecret,CLUB_ID:'storage-test-member',CLUB_PASSWORD:'storage-test-member-password',GITHUB_TOKEN:'test-token',GITHUB_REPO:'test/repo',GITHUB_BRANCH:'main',GITHUB_API_BASE:api,BLOB_READ_WRITE_TOKEN:'not-a-real-token',BLOB_STORE_ID:'mock-blocked-blob',VERCEL:''},stdio:'ignore'
+    env:{...process.env,ADMIN_ID:'storage-test-admin',ADMIN_PASSWORD:'storage-test-password',ADMIN_SESSION_SECRET:testSecret,CLUB_ID:'storage-test-member',CLUB_PASSWORD:'storage-test-member-password',GITHUB_TOKEN:'test-token',GITHUB_REPO:'test/repo',GITHUB_BRANCH:'main',GITHUB_DATA_BRANCH:'content-data',GITHUB_API_BASE:api,BLOB_READ_WRITE_TOKEN:'not-a-real-token',BLOB_STORE_ID:'mock-blocked-blob',VERCEL:''},stdio:'ignore'
   })
   for(let i=0;i<100;i++){try{if((await request('/api/me')).status===200)break}catch{}await new Promise(resolve=>setTimeout(resolve,100));if(i===99)throw new Error('Test site did not start')}
   const login=await request('/api/login',{body:{id:'storage-test-admin',password:'storage-test-password'}})

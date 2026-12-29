@@ -1,4 +1,4 @@
-// 서버 전용 — GitHub Contents API로 data/projects.json 을 읽고 커밋합니다.
+// 서버 전용 — GitHub Contents API로 사이트 데이터를 읽고 커밋합니다.
 
 const API = process.env.GITHUB_API_BASE || 'https://api.github.com'
 
@@ -9,7 +9,7 @@ function config() {
   return {
     token,
     repo,
-    branch: process.env.GITHUB_BRANCH || 'main',
+    branch: process.env.GITHUB_DATA_BRANCH || 'content-data',
   }
 }
 
