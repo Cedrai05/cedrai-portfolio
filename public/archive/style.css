@@ -437,6 +437,19 @@ body.lumos-active::after{content:'';position:fixed;inset:0;z-index:40;pointer-ev
 .home-oath span:last-child{font:400 clamp(15px,1.5vw,19px)/1.7 'SchoolSafetyWizard',serif}
 @media(max-width:760px){.home-intro h1[lang='en']{font-size:clamp(60px,12vw,85px)}.home-oath span:first-child{font-size:clamp(25px,6vw,33px)}}
 
+.home-intro h1.home-incantation[lang='en']{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:clamp(116px,12.32vw,190px)}
+.home-incantation br,.home-incantation em:empty{display:none}
+.home-intro h1.home-incantation span,.home-intro h1.home-incantation em{display:block;max-width:100%;white-space:nowrap;transform-origin:left center}
+.home-incantation.is-casting span,.home-incantation.is-casting em{animation:home-spell-vanish .42s ease-in forwards}
+.home-incantation.is-revealing span,.home-incantation.is-revealing em{animation:home-spell-appear .85s cubic-bezier(.17,.7,.2,1) both}
+.home-incantation.is-revealing em{animation-delay:.1s}
+.home-intro h1.home-incantation::after{content:'✦';position:absolute;left:0;top:46%;color:var(--house-spark);font:30px/1 'Cormorant Garamond',serif;text-shadow:0 0 18px var(--house-spark);opacity:0;pointer-events:none}
+.home-intro h1.home-incantation.is-revealing::after{animation:home-spell-glint .85s ease-out both}
+@keyframes home-spell-vanish{to{opacity:0;filter:blur(9px);transform:translateY(-8px) scale(.96)}}
+@keyframes home-spell-appear{from{opacity:0;filter:blur(12px);transform:translateY(12px) scale(1.04)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+@keyframes home-spell-glint{0%{left:0;opacity:0;transform:scale(.45)}30%{opacity:1}100%{left:85%;opacity:0;transform:scale(1.3)}}
+@media(max-width:760px){.home-intro h1.home-incantation[lang='en']{min-height:clamp(106px,21.12vw,150px)}}
+
 .map-loader__inscription{min-width:0;padding:24px 36px}
 .map-loader__inscription strong{font:500 clamp(68px,10vw,130px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.04em}
 .map-loader__progress{width:min(260px,55vw)}

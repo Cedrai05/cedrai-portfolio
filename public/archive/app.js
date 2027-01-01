@@ -32,6 +32,90 @@ const displayTitle = post => post.title;
 const displayCategory = category => categoryLabels[category] || category;
 const mapLoader = $('#map-loader');
 let finishMapReturn = null;
+const homeTitle = $('.home-incantation');
+const homeTitleFirst = homeTitle.querySelector('span');
+const homeTitleSecond = homeTitle.querySelector('em');
+const homeSpells = [...new Set(window.homeIncantations || ['Homenum Revelio'])];
+const homeTitleTimers = new Set();
+let homeSpellBag = [];
+let currentHomeSpell = homeSpells[0];
+
+function queueHomeTitle(callback, delay) {
+  const timer = setTimeout(() => { homeTitleTimers.delete(timer); callback(); }, delay);
+  homeTitleTimers.add(timer);
+}
+function splitHomeSpell(name) {
+  const words = name.split(' ');
+  if (words.length === 1) return [name, ''];
+  let split = 1;
+  let shortest = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const first = words.slice(0, i).join(' ');
+    const second = words.slice(i).join(' ');
+    const longest = Math.max(first.length, second.length);
+    if (longest < shortest) { shortest = longest; split = i; }
+  }
+  return [words.slice(0, split).join(' '), words.slice(split).join(' ')];
+}
+function fitHomeSpell() {
+  if ($('#home').hidden) return;
+  homeTitle.style.removeProperty('font-size');
+  const available = homeTitle.clientWidth;
+  const longest = Math.max(homeTitleFirst.scrollWidth, homeTitleSecond.scrollWidth);
+  if (longest > available) homeTitle.style.fontSize = `${parseFloat(getComputedStyle(homeTitle).fontSize) * Math.max(.25, (available - 4) / longest)}px`;
+}
+function showHomeSpell(name) {
+  currentHomeSpell = name;
+  [homeTitleFirst.textContent, homeTitleSecond.textContent] = splitHomeSpell(name);
+  homeTitle.setAttribute('aria-label', name);
+  fitHomeSpell();
+}
+function nextHomeSpell() {
+  if (!homeSpellBag.length) {
+    homeSpellBag = [...homeSpells];
+    for (let i = homeSpellBag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [homeSpellBag[i], homeSpellBag[j]] = [homeSpellBag[j], homeSpellBag[i]];
+    }
+    if (homeSpellBag.at(-1) === currentHomeSpell && homeSpellBag.length > 1) {
+      [homeSpellBag[0], homeSpellBag[homeSpellBag.length - 1]] = [homeSpellBag.at(-1), homeSpellBag[0]];
+    }
+  }
+  return homeSpellBag.pop();
+}
+function stopHomeSpell() {
+  homeTitleTimers.forEach(clearTimeout);
+  homeTitleTimers.clear();
+  homeTitle.classList.remove('is-casting', 'is-revealing');
+  currentHomeSpell = homeSpells[0];
+  homeTitleFirst.textContent = 'Homenum';
+  homeTitleSecond.textContent = 'Revelio';
+  homeTitle.setAttribute('aria-label', currentHomeSpell);
+  homeTitle.style.removeProperty('font-size');
+  homeSpellBag = [];
+}
+function cycleHomeSpell() {
+  homeTitle.classList.add('is-casting');
+  queueHomeTitle(() => {
+    showHomeSpell(nextHomeSpell());
+    homeTitle.classList.remove('is-casting');
+    homeTitle.classList.add('is-revealing');
+    queueHomeTitle(() => {
+      homeTitle.classList.remove('is-revealing');
+      queueHomeTitle(cycleHomeSpell, 3000);
+    }, 850);
+  }, 420);
+}
+function startHomeSpell() {
+  stopHomeSpell();
+  if (!window.archiveMotionEnabled() || document.hidden || $('#home').hidden) return;
+  fitHomeSpell();
+  queueHomeTitle(cycleHomeSpell, 2800);
+}
+document.addEventListener('visibilitychange', () => { if (!$('#home').hidden) startHomeSpell(); });
+$('#animation-toggle').addEventListener('click', startHomeSpell);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { if (!$('#home').hidden) startHomeSpell(); });
+window.addEventListener('resize', fitHomeSpell);
 
 $('.journal-shell').insertAdjacentHTML('afterbegin', `<div class="journal-category-intro" id="journal-category-intro"><span>01 — THE ENCHANTED SHELF</span><a href="/blog?saved=1" id="journal-bookmarks">✦ 북마크 <span data-count="saved"></span></a></div><div class="journal-selection-head" id="journal-selection-head" hidden><div class="journal-selection-copy"><button type="button" id="journal-category-back">← RETURN TO SHELF</button><h3 id="journal-selection-name"></h3></div><div class="summoned-volume" aria-hidden="true"><i></i><span>✦</span><i></i></div></div>`);
 
@@ -91,6 +175,8 @@ function showPanel(name, push = true) {
   $('#app-shell').hidden = false;
   $$('.panel').forEach(panel => { panel.hidden = panel.dataset.page !== page; panel.classList.remove('panel-enter'); });
   const active = $(`.panel[data-page="${page}"]`);
+  if (page === 'home') startHomeSpell();
+  else stopHomeSpell();
   if (page === 'journal') window.scrapPress.load().then(alignScrapAfterLoad);
   active.querySelector('.chapter-title')?.setAttribute('data-incantation', panelSpells[page][0]);
   if (window.archiveMotionEnabled()) { void active.offsetWidth; active.classList.add('panel-enter'); }
